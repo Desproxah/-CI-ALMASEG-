@@ -33,6 +33,8 @@
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.pnlEncabezado = new System.Windows.Forms.Panel();
+            this.lblTipoInforme = new System.Windows.Forms.Label();
+            this.cmbTipoInforme = new System.Windows.Forms.ComboBox();
             this.lblSubtitulo = new System.Windows.Forms.Label();
             this.lblTitulo = new System.Windows.Forms.Label();
             this.pnlFiltros = new System.Windows.Forms.Panel();
@@ -71,6 +73,8 @@
             // pnlEncabezado
             // 
             this.pnlEncabezado.Controls.Add(this.btnCerrar);
+            this.pnlEncabezado.Controls.Add(this.cmbTipoInforme);
+            this.pnlEncabezado.Controls.Add(this.lblTipoInforme);
             this.pnlEncabezado.Controls.Add(this.lblSubtitulo);
             this.pnlEncabezado.Controls.Add(this.lblTitulo);
             this.pnlEncabezado.Dock = System.Windows.Forms.DockStyle.Top;
@@ -78,9 +82,28 @@
             this.pnlEncabezado.Name = "pnlEncabezado";
             this.pnlEncabezado.Size = new System.Drawing.Size(1381, 80);
             this.pnlEncabezado.TabIndex = 3;
-            // 
+            //
+            // lblTipoInforme
+            //
+            this.lblTipoInforme.AutoSize = true;
+            this.lblTipoInforme.Location = new System.Drawing.Point(620, 14);
+            this.lblTipoInforme.Name = "lblTipoInforme";
+            this.lblTipoInforme.Size = new System.Drawing.Size(86, 15);
+            this.lblTipoInforme.TabIndex = 3;
+            this.lblTipoInforme.Text = "Tipo de informe";
+            //
+            // cmbTipoInforme
+            //
+            this.cmbTipoInforme.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbTipoInforme.FormattingEnabled = true;
+            this.cmbTipoInforme.Items.AddRange(new object[] { "Ventas", "Compras" });
+            this.cmbTipoInforme.Location = new System.Drawing.Point(620, 36);
+            this.cmbTipoInforme.Name = "cmbTipoInforme";
+            this.cmbTipoInforme.Size = new System.Drawing.Size(240, 23);
+            this.cmbTipoInforme.TabIndex = 4;
+            //
             // lblSubtitulo
-            // 
+            //
             this.lblSubtitulo.AutoSize = true;
             this.lblSubtitulo.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSubtitulo.Location = new System.Drawing.Point(37, 50);
@@ -385,6 +408,8 @@
         #endregion
 
         private System.Windows.Forms.Panel pnlEncabezado;
+        private System.Windows.Forms.Label lblTipoInforme;
+        private System.Windows.Forms.ComboBox cmbTipoInforme;
         private System.Windows.Forms.Label lblSubtitulo;
         private System.Windows.Forms.Label lblTitulo;
         private System.Windows.Forms.Panel pnlFiltros;

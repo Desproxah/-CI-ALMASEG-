@@ -10,7 +10,7 @@ Proyecto: **CI Almaseg** — Windows Forms + .NET Framework 4.8 + SQL Server Loc
 | --- | --- |
 | `scripts\init-db.ps1` | Base `Ci.Almaseg.Ferreteria.Final` lista, migraciones al día |
 | Datos demo | 14 productos, 6 usuarios, 15 ventas completadas, 6 clientes |
-| Login `admin@cialmaseg.com` / `Admin123*` | Funciona (contraseña en SHA-256) |
+| Login `miguelzk232@gmail.com` / `Admin123*` | Funciona (contraseña en SHA-256) |
 | Los 9 módulos (`catalogo`, `categorias`, `productos`, `clientes`, `proveedores`, `empleados`, `ventas`, `compras`, `reportes`) | Abren sin crashes, sin diálogos de error y sin errores en el log |
 | Query del panel (KPIs) | $11.774.815 en ventas · 14 productos · 2 con stock bajo · 6 clientes |
 | Triggers de stock y totales | Funcionan: al insertar un detalle de venta el stock baja (67 → 65) y el total se recalcula (2 × 10,50 = 21,00). Probado con `ROLLBACK`, tus datos no se tocaron |
@@ -72,7 +72,7 @@ Proyecto: **CI Almaseg** — Windows Forms + .NET Framework 4.8 + SQL Server Loc
 
 > "Validamos el formato del correo, que la contraseña no esté vacía y que las credenciales existan en la base. Las contraseñas se guardan como **hash SHA-256**, nunca en texto plano."
 
-**Acción:** pulsa el botón **Ver** de la contraseña, escribe `Admin123*`, y entra con `admin@cialmaseg.com`.
+**Acción:** pulsa el botón **Ver** de la contraseña, escribe `Admin123*`, y entra con `miguelzk232@gmail.com`.
 
 > "También se puede mostrar u ocultar la contraseña. Entramos con el usuario administrador."
 

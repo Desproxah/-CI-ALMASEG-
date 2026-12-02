@@ -57,7 +57,7 @@ namespace CIAlmaseg
                 SesionActual.Iniciar(
                     1,
                     "Administrador CI Almaseg",
-                    "admin@cialmaseg.com",
+                    "miguelzk232@gmail.com",
                     "ADMINISTRADOR");
 
                 Application.Run(CrearFormularioPrueba(args[1]));

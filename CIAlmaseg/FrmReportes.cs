@@ -24,6 +24,7 @@ namespace CIAlmaseg
             Tema.AutoAplicar(this);
 
             btnConsultar.Click += btnConsultar_Click;
+            cmbTipoInforme.SelectedIndexChanged += cmbTipoInforme_SelectedIndexChanged;
 
             Tema.EstilizarBoton(btnConsultar, TipoBoton.Primario);
             Tema.EstilizarBoton(btnExportarPdf, TipoBoton.Secundario);
@@ -37,7 +38,42 @@ namespace CIAlmaseg
             dtpFechaFin.Value = DateTime.Today;
 
             CargarEmpleados();
+            cmbTipoInforme.SelectedIndex = 0;
+            AplicarEtiquetas();
             Consultar();
+        }
+
+        private bool EsCompras
+        {
+            get { return cmbTipoInforme.SelectedIndex == 1; }
+        }
+
+        private void cmbTipoInforme_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            AplicarEtiquetas();
+            Consultar();
+        }
+
+        /* Ajusta los títulos y las etiquetas según el tipo de informe. */
+        private void AplicarEtiquetas()
+        {
+            bool compras = EsCompras;
+
+            lblTitulo.Text = compras ? "Reportes de compras" : "Reportes de ventas";
+            this.Text = compras
+                ? "CI Almaseg - Reportes de compras"
+                : "CI Almaseg - Reportes de ventas";
+            label1.Text = compras ? "Total comprado" : "Total vendido";
+            label5.Text = compras ? " Compras realizadas" : " Ventas realizadas";
+            label3.Text = compras
+                ? "Proveedor con mayores compras"
+                : "Empleado con mayores ventas";
+            lblVentasMes.Text = compras ? "Compras por mes" : "Ventas por mes";
+            lblVentasEmpleado.Text = compras
+                ? "Compras por proveedor"
+                : "Ventas por empleado";
+            lblEmpleado.Enabled = !compras;
+            cmbEmpleado.Enabled = !compras;
         }
 
         private void ConfigurarGrafico(Chart grafico)
@@ -128,9 +164,18 @@ ORDER BY nombre;";
             {
                 using (SqlConnection conexion = new Conexion().AbrirConexion())
                 {
-                    ConsultarResumen(conexion, inicio, fin, idEmpleado);
-                    ConsultarVentasPorMes(conexion, inicio, fin, idEmpleado);
-                    ConsultarVentasPorEmpleado(conexion, inicio, fin, idEmpleado);
+                    if (EsCompras)
+                    {
+                        ConsultarResumenCompras(conexion, inicio, fin, idEmpleado);
+                        ConsultarComprasPorMes(conexion, inicio, fin, idEmpleado);
+                        ConsultarComprasPorProveedor(conexion, inicio, fin, idEmpleado);
+                    }
+                    else
+                    {
+                        ConsultarResumen(conexion, inicio, fin, idEmpleado);
+                        ConsultarVentasPorMes(conexion, inicio, fin, idEmpleado);
+                        ConsultarVentasPorEmpleado(conexion, inicio, fin, idEmpleado);
+                    }
                 }
             }
             catch (Exception error)
@@ -302,6 +347,162 @@ ORDER BY SUM(v.total) DESC;";
             }
         }
 
+        /* ===================== COMPRAS ===================== */
+
+        private void ConsultarResumenCompras(SqlConnection conexion, DateTime inicio,
+            DateTime fin, int idEmpleado)
+        {
+            string filtro = idEmpleado > 0
+                ? " AND c.id_empleado = @empleado"
+                : string.Empty;
+
+            string consulta = @"
+SELECT ISNULL(SUM(c.total), 0) AS total,
+       COUNT(c.id_compra) AS cantidad
+FROM tbl.compra c
+WHERE c.fecha >= @inicio
+  AND c.fecha < DATEADD(DAY, 1, @fin)" + filtro + ";";
+
+            SqlCommand comando = new SqlCommand(consulta, conexion);
+            comando.Parameters.AddWithValue("@inicio", inicio);
+            comando.Parameters.AddWithValue("@fin", fin);
+
+            if (idEmpleado > 0)
+            {
+                comando.Parameters.AddWithValue("@empleado", idEmpleado);
+            }
+
+            using (SqlDataReader lector = comando.ExecuteReader())
+            {
+                if (lector.Read())
+                {
+                    lblTotalVendido.Text = Tema.FormatearMoneda(
+                        Convert.ToDecimal(lector["total"]));
+                    lblCantidadVentas.Text = Convert.ToInt32(lector["cantidad"])
+                        .ToString("N0");
+                }
+            }
+
+            string consultaMejor = @"
+SELECT TOP (1)
+       p.razon_social
+FROM tbl.compra c
+INNER JOIN tbl.proveedor p ON p.id_proveedor = c.id_proveedor
+WHERE c.fecha >= @inicio
+  AND c.fecha < DATEADD(DAY, 1, @fin)" + filtro + @"
+GROUP BY p.razon_social
+ORDER BY SUM(c.total) DESC;";
+
+            SqlCommand comandoMejor = new SqlCommand(consultaMejor, conexion);
+            comandoMejor.Parameters.AddWithValue("@inicio", inicio);
+            comandoMejor.Parameters.AddWithValue("@fin", fin);
+
+            if (idEmpleado > 0)
+            {
+                comandoMejor.Parameters.AddWithValue("@empleado", idEmpleado);
+            }
+
+            object mejor = comandoMejor.ExecuteScalar();
+
+            lblMejorEmpleado.Text = mejor == null || mejor == DBNull.Value
+                ? "Sin compras en el período"
+                : mejor.ToString();
+        }
+
+        private void ConsultarComprasPorMes(SqlConnection conexion, DateTime inicio,
+            DateTime fin, int idEmpleado)
+        {
+            string filtro = idEmpleado > 0
+                ? " AND c.id_empleado = @empleado"
+                : string.Empty;
+
+            string consulta = @"
+SELECT YEAR(c.fecha) AS anio,
+       MONTH(c.fecha) AS numero_mes,
+       SUM(c.total) AS total
+FROM tbl.compra c
+WHERE c.fecha >= @inicio
+  AND c.fecha < DATEADD(DAY, 1, @fin)" + filtro + @"
+GROUP BY YEAR(c.fecha), MONTH(c.fecha)
+ORDER BY YEAR(c.fecha), MONTH(c.fecha);";
+
+            SqlCommand comando = new SqlCommand(consulta, conexion);
+            comando.Parameters.AddWithValue("@inicio", inicio);
+            comando.Parameters.AddWithValue("@fin", fin);
+
+            if (idEmpleado > 0)
+            {
+                comando.Parameters.AddWithValue("@empleado", idEmpleado);
+            }
+
+            Series serie = chtVentasMes.Series[0];
+            serie.Points.Clear();
+
+            using (SqlDataReader lector = comando.ExecuteReader())
+            {
+                while (lector.Read())
+                {
+                    int anio = Convert.ToInt32(lector["anio"]);
+                    int numeroMes = Convert.ToInt32(lector["numero_mes"]);
+                    decimal total = Convert.ToDecimal(lector["total"]);
+
+                    string etiqueta = Meses[numeroMes - 1];
+
+                    if (inicio.Year != fin.Year || anio != inicio.Year)
+                    {
+                        etiqueta += " " + anio.ToString().Substring(2);
+                    }
+
+                    serie.Points.AddXY(etiqueta, total);
+                }
+            }
+        }
+
+        private void ConsultarComprasPorProveedor(SqlConnection conexion, DateTime inicio,
+            DateTime fin, int idEmpleado)
+        {
+            string filtro = idEmpleado > 0
+                ? " AND c.id_empleado = @empleado"
+                : string.Empty;
+
+            string consulta = @"
+SELECT TOP (10)
+       p.razon_social AS nombre,
+       SUM(c.total) AS total
+FROM tbl.compra c
+INNER JOIN tbl.proveedor p ON p.id_proveedor = c.id_proveedor
+WHERE c.fecha >= @inicio
+  AND c.fecha < DATEADD(DAY, 1, @fin)" + filtro + @"
+GROUP BY p.razon_social
+ORDER BY SUM(c.total) DESC;";
+
+            SqlCommand comando = new SqlCommand(consulta, conexion);
+            comando.Parameters.AddWithValue("@inicio", inicio);
+            comando.Parameters.AddWithValue("@fin", fin);
+
+            if (idEmpleado > 0)
+            {
+                comando.Parameters.AddWithValue("@empleado", idEmpleado);
+            }
+
+            Series serie = chtVentasEmpleado.Series[0];
+            serie.Points.Clear();
+
+            using (SqlDataReader lector = comando.ExecuteReader())
+            {
+                while (lector.Read())
+                {
+                    string nombre = lector["nombre"].ToString();
+                    decimal total = Convert.ToDecimal(lector["total"]);
+
+                    DataPoint punto = new DataPoint();
+                    punto.SetValueXY(nombre, total);
+                    punto.Color = Tema.Ambar;
+                    serie.Points.Add(punto);
+                }
+            }
+        }
+
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -336,46 +537,66 @@ ORDER BY SUM(v.total) DESC;";
                 int idEmpleado = cmbEmpleado.SelectedValue == null
                     ? 0
                     : Convert.ToInt32(cmbEmpleado.SelectedValue);
-                string filtroEmpleado = cmbEmpleado.Text;
+                string filtroEmpleado = cmbTipoInforme.SelectedIndex == 1
+                    ? "Todas las compras"
+                    : cmbEmpleado.Text;
+                bool compras = EsCompras;
 
-                using (Image graficoMes = GraficoAImagen(chtVentasMes))
-                using (Image graficoEmpleado = GraficoAImagen(chtVentasEmpleado))
+                string ruta;
+                string asunto;
+                string cuerpo;
+
+                if (compras)
                 {
-                    string ruta = InformeVentasPdf.Generar(
-                        inicio, fin, idEmpleado, filtroEmpleado,
-                        graficoMes, graficoEmpleado);
-
-                    if (!enviarPorCorreo)
+                    ruta = InformeComprasPdf.Generar(inicio, fin);
+                    asunto = "Informe de compras " + inicio.ToString("dd/MM/yyyy") +
+                        " - " + fin.ToString("dd/MM/yyyy") + " · CI Almaseg";
+                    cuerpo = CuerpoInformeHtml(inicio, fin, filtroEmpleado, true);
+                }
+                else
+                {
+                    using (Image graficoMes = GraficoAImagen(chtVentasMes))
+                    using (Image graficoEmpleado = GraficoAImagen(chtVentasEmpleado))
                     {
-                        System.Diagnostics.Process.Start(ruta);
-                        return;
+                        ruta = InformeVentasPdf.Generar(
+                            inicio, fin, idEmpleado, filtroEmpleado,
+                            graficoMes, graficoEmpleado);
                     }
 
-                    if (!CorreoService.EstaConfigurado)
-                    {
-                        MessageBox.Show(
-                            "Informe generado en:\n" + ruta + "\n\n" +
-                            CorreoService.MensajeSinConfigurar,
-                            "CI Almaseg",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Information);
-                        return;
-                    }
+                    asunto = "Informe de ventas " + inicio.ToString("dd/MM/yyyy") +
+                        " - " + fin.ToString("dd/MM/yyyy") + " · CI Almaseg";
+                    cuerpo = CuerpoInformeHtml(inicio, fin, filtroEmpleado, false);
+                }
 
-                    CorreoService.Enviar(
-                        "Informe de ventas " + inicio.ToString("dd/MM/yyyy") +
-                        " - " + fin.ToString("dd/MM/yyyy") + " · CI Almaseg",
-                        CuerpoInformeHtml(inicio, fin, filtroEmpleado),
-                        ruta,
-                        CorreoService.CorreoAdmin);
+                if (!enviarPorCorreo)
+                {
+                    System.Diagnostics.Process.Start(ruta);
+                    return;
+                }
 
+                if (!CorreoService.EstaConfigurado)
+                {
                     MessageBox.Show(
-                        "Informe generado y enviado por correo al administrador." +
-                        "\n\nArchivo: " + ruta,
+                        "Informe generado en:\n" + ruta + "\n\n" +
+                        CorreoService.MensajeSinConfigurar,
                         "CI Almaseg",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
+                    return;
                 }
+
+                CorreoService.Enviar(
+                    asunto,
+                    cuerpo,
+                    ruta,
+                    CorreoService.CorreoAdmin);
+
+                MessageBox.Show(
+                    "Informe generado y enviado por correo al administrador." +
+                    "\n\nArchivo: " + ruta,
+                    "CI Almaseg",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
             }
             catch (InvalidOperationException error)
             {
@@ -408,8 +629,13 @@ ORDER BY SUM(v.total) DESC;";
         }
 
         private static string CuerpoInformeHtml(DateTime inicio, DateTime fin,
-            string filtroEmpleado)
+            string filtroEmpleado, bool compras)
         {
+            string tipo = compras ? "compras" : "ventas";
+            string detalle = compras
+                ? "Adjuntamos el informe de compras del "
+                : "Adjuntamos el informe de ventas del ";
+
             return
                 "<div style=\"font-family:Segoe UI,Arial,sans-serif;color:#0F172A;\">" +
                 "<div style=\"background:#0E2A47;color:#FFFFFF;padding:16px;\">" +
@@ -417,11 +643,12 @@ ORDER BY SUM(v.total) DESC;";
                 "<span style=\"color:#F59E0B;font-size:12px;\">FERRETERÍA &amp; SUMINISTROS</span>" +
                 "</div>" +
                 "<p style=\"font-size:14px;\">Hola,</p>" +
-                "<p style=\"font-size:14px;\">Adjuntamos el informe de ventas del " +
+                "<p style=\"font-size:14px;\">" + detalle +
                 "<strong>" + inicio.ToString("dd/MM/yyyy") + "</strong> al <strong>" +
                 fin.ToString("dd/MM/yyyy") + "</strong> (" + filtroEmpleado + ").</p>" +
-                "<p style=\"font-size:13px;color:#64748B;\">Este mensaje fue generado " +
-                "automáticamente por la aplicación. Responder a este correo no es monitoreado.</p>" +
+                "<p style=\"font-size:13px;color:#64748B;\">Este mensaje de " + tipo +
+                " fue generado automáticamente por la aplicación. " +
+                "Responder a este correo no es monitoreado.</p>" +
                 "</div>";
         }
     }

@@ -345,9 +345,9 @@ INSERT INTO tbl.rol(nombre,descripcion) VALUES
 GO
 
 /* Las credenciales de demostración se almacenan como SHA-256.
-   Usuario administrador: admin@cialmaseg.com / Admin123* */
+   Usuario administrador: miguelzk232@gmail.com / Admin123* */
 INSERT INTO tbl.usuario(id_rol,nombre,correo,clave_hash,estado) VALUES
-(1,'Administrador CI Almaseg','admin@cialmaseg.com',LOWER(CONVERT(VARCHAR(64),HASHBYTES('SHA2_256',N'Admin123*'),2)),1),
+(1,'Administrador CI Almaseg','miguelzk232@gmail.com',LOWER(CONVERT(VARCHAR(64),HASHBYTES('SHA2_256',N'Admin123*'),2)),1),
 (2,'Auxiliar de Compras','compras@cialmaseg.com',LOWER(CONVERT(VARCHAR(64),HASHBYTES('SHA2_256',N'Compras123*'),2)),1),
 (3,'Laura Gómez','laura.gomez@cialmaseg.com',LOWER(CONVERT(VARCHAR(64),HASHBYTES('SHA2_256',N'Ventas123*'),2)),1),
 (3,'Carlos Ramírez','carlos.ramirez@cialmaseg.com',LOWER(CONVERT(VARCHAR(64),HASHBYTES('SHA2_256',N'Ventas123*'),2)),1),
@@ -358,7 +358,7 @@ GO
 INSERT INTO tbl.empleado
 (id_usuario,tipo_documento,numero_documento,nombre,telefono,correo,cargo,estado)
 VALUES
-(1,'CEDULA','1032444001','Administrador CI Almaseg','3005550101','admin@cialmaseg.com','ADMINISTRADOR',1),
+(1,'CEDULA','1032444001','Administrador CI Almaseg','3005550101','miguelzk232@gmail.com','ADMINISTRADOR',1),
 (2,'CEDULA','1032444002','Auxiliar de Compras','3005550102','compras@cialmaseg.com','AUXILIAR_COMPRAS',1),
 (3,'CEDULA','1032444003','Laura Gómez','3005550103','laura.gomez@cialmaseg.com','VENDEDOR',1),
 (4,'CEDULA','1032444004','Carlos Ramírez','3005550104','carlos.ramirez@cialmaseg.com','VENDEDOR',1),

@@ -27,7 +27,7 @@ namespace CIAlmaseg
 
             Tema.EstilizarEntrada(txtCorreo);
             Tema.EstilizarEntrada(txtClave);
-            Tema.Placeholder(txtCorreo, "admin@cialmaseg.com");
+            Tema.Placeholder(txtCorreo, "miguelzk232@gmail.com");
             Tema.Placeholder(txtClave, "Escribe tu contraseña");
 
             Tema.EstilizarBoton(btnIngresar, TipoBoton.Primario);

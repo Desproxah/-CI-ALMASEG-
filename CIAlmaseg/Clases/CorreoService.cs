@@ -33,7 +33,7 @@ namespace CIAlmaseg.Clases
             Desde = Leer("CorreoSmtpDesde", "CIALMASEG_SMTP_DESDE", string.Empty);
             Usuario = Leer("CorreoSmtpUsuario", "CIALMASEG_SMTP_USUARIO", string.Empty);
             Clave = Leer("CorreoSmtpClave", "CIALMASEG_SMTP_CLAVE", string.Empty);
-            CorreoAdmin = Leer("CorreoAdmin", "CIALMASEG_CORREO_ADMIN", "admin@cialmaseg.com");
+            CorreoAdmin = Leer("CorreoAdmin", "CIALMASEG_CORREO_ADMIN", "miguelzk232@gmail.com");
 
             int puerto;
             string textoPuerto = Leer("CorreoSmtpPuerto", "CIALMASEG_SMTP_PUERTO", "587");

@@ -67,7 +67,7 @@ Para preparar la base de datos sin abrir la aplicación:
 
 | Correo | Contraseña | Rol |
 | --- | --- | --- |
-| admin@cialmaseg.com | Admin123* | ADMINISTRADOR |
+| miguelzk232@gmail.com | Admin123* | ADMINISTRADOR |
 | compras@cialmaseg.com | Compras123* | AUXILIAR_COMPRAS |
 | laura.gomez@cialmaseg.com | Ventas123* | VENDEDOR |
 | carlos.ramirez@cialmaseg.com | Ventas123* | VENDEDOR |
@@ -87,12 +87,17 @@ incluida en `packages\`). Los archivos quedan en:
 | --- | --- |
 | Facturas | `%LOCALAPPDATA%\CIAlmaseg\facturas\VENTA-00001.pdf` |
 | Informes de ventas | `%LOCALAPPDATA%\CIAlmaseg\informes\informe-ventas_2026-01-01_2026-12-31.pdf` |
+| Informes de compras | `%LOCALAPPDATA%\CIAlmaseg\informes\informe-compras_2026-01-01_2026-12-31.pdf` |
 
 - **Ventas**: al confirmar una venta, la aplicación ofrece generar la factura y
   enviarla por correo. También hay botones *Factura PDF* y *Enviar por correo* en
-  la pestaña **Historial de ventas**.
-- **Reportes**: botones *Exportar informe PDF* y *Enviar informe por correo*
-  generan el informe del período filtrado (incluye las gráficas de pantalla).
+  la pestaña **Historial de ventas**. La factura se envía **al cliente y al
+  administrador** en el mismo envío, para que quede registro de qué se vendió y
+  por cuánto.
+- **Reportes**: selector **Ventas / Compras** en la pantalla de Reportes. Los
+  botones *Exportar informe PDF* y *Enviar informe por correo* generan el informe
+  del período filtrado (incluye las gráficas de pantalla). El informe de ventas
+  trae el detalle por vendedor; el de compras, el detalle por proveedor.
 
 Si el correo no está configurado, el PDF **se genera igualmente** y la aplicación
 avisa de que falta configurar el SMTP.
@@ -104,10 +109,10 @@ Edita `CIAlmaseg\App.config` (se copia a `dist\CIAlmaseg\CIAlmaseg.exe.config`):
 ```xml
 <add key="CorreoSmtpHost" value="smtp.gmail.com" />
 <add key="CorreoSmtpPuerto" value="587" />
-<add key="CorreoSmtpUsuario" value="tu-correo@gmail.com" />
+<add key="CorreoSmtpUsuario" value="miguelzk232@gmail.com" />
 <add key="CorreoSmtpClave" value="contraseña-de-aplicación" />
-<add key="CorreoSmtpDesde" value="tu-correo@gmail.com" />
-<add key="CorreoAdmin" value="admin@cialmaseg.com" />
+<add key="CorreoSmtpDesde" value="miguelzk232@gmail.com" />
+<add key="CorreoAdmin" value="miguelzk232@gmail.com" />
 ```
 
 Cada valor puede sobrescribirse con una variable de entorno (tiene prioridad):

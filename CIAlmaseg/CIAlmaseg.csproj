@@ -76,6 +76,7 @@
     <Compile Include="Clases\CorreoService.cs" />
     <Compile Include="Clases\FacturaPdf.cs" />
     <Compile Include="Clases\InformeVentasPdf.cs" />
+    <Compile Include="Clases\InformeComprasPdf.cs" />
     <Compile Include="Clases\SesionActual.cs" />
     <Compile Include="Clases\Tema.cs" />
     <Compile Include="FrmCategorias.cs">
