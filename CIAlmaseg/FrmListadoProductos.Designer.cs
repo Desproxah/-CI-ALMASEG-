@@ -39,7 +39,7 @@
             // 
             // pnlHeader
             // 
-            this.pnlHeader.BackColor = System.Drawing.Color.White;
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.pnlHeader.Controls.Add(this.lblContador);
             this.pnlHeader.Controls.Add(this.cmbCategoria);
             this.pnlHeader.Controls.Add(this.txtBuscar);
@@ -61,7 +61,7 @@
             // 
             this.lblContador.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblContador.Font = new System.Drawing.Font("Segoe UI", 8.75F);
-            this.lblContador.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblContador.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
             this.lblContador.Location = new System.Drawing.Point(816, 96);
             this.lblContador.Name = "lblContador";
             this.lblContador.Size = new System.Drawing.Size(270, 20);
@@ -109,7 +109,7 @@
             // 
             this.lblSubtituloCatalogo.AutoSize = true;
             this.lblSubtituloCatalogo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblSubtituloCatalogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblSubtituloCatalogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
             this.lblSubtituloCatalogo.Location = new System.Drawing.Point(249, 53);
             this.lblSubtituloCatalogo.Name = "lblSubtituloCatalogo";
             this.lblSubtituloCatalogo.Size = new System.Drawing.Size(286, 17);
@@ -120,7 +120,7 @@
             // 
             this.lblTituloCatalogo.AutoSize = true;
             this.lblTituloCatalogo.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblTituloCatalogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(42)))), ((int)(((byte)(71)))));
+            this.lblTituloCatalogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.lblTituloCatalogo.Location = new System.Drawing.Point(247, 23);
             this.lblTituloCatalogo.Name = "lblTituloCatalogo";
             this.lblTituloCatalogo.Size = new System.Drawing.Size(219, 30);
@@ -131,7 +131,7 @@
             // 
             this.lblMarcaSub.AutoSize = true;
             this.lblMarcaSub.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Bold);
-            this.lblMarcaSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblMarcaSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
             this.lblMarcaSub.Location = new System.Drawing.Point(78, 54);
             this.lblMarcaSub.Name = "lblMarcaSub";
             this.lblMarcaSub.Size = new System.Drawing.Size(139, 12);
@@ -142,7 +142,7 @@
             // 
             this.lblMarca.AutoSize = true;
             this.lblMarca.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblMarca.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(42)))), ((int)(((byte)(71)))));
+            this.lblMarca.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.lblMarca.Location = new System.Drawing.Point(76, 28);
             this.lblMarca.Name = "lblMarca";
             this.lblMarca.Size = new System.Drawing.Size(103, 25);
@@ -151,7 +151,7 @@
             // 
             // pnlMonograma
             // 
-            this.pnlMonograma.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(158)))), ((int)(((byte)(11)))));
+            this.pnlMonograma.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(191)))), ((int)(((byte)(36)))));
             this.pnlMonograma.Controls.Add(this.lblMonograma);
             this.pnlMonograma.Location = new System.Drawing.Point(24, 24);
             this.pnlMonograma.Name = "pnlMonograma";
@@ -162,7 +162,7 @@
             // 
             this.lblMonograma.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblMonograma.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lblMonograma.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(42)))), ((int)(((byte)(71)))));
+            this.lblMonograma.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(26)))), ((int)(((byte)(3)))));
             this.lblMonograma.Location = new System.Drawing.Point(0, 0);
             this.lblMonograma.Name = "lblMonograma";
             this.lblMonograma.Size = new System.Drawing.Size(42, 42);
@@ -172,7 +172,7 @@
             // 
             // pnlLinea
             // 
-            this.pnlLinea.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.pnlLinea.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.pnlLinea.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlLinea.Location = new System.Drawing.Point(0, 141);
             this.pnlLinea.Name = "pnlLinea";
@@ -182,7 +182,7 @@
             // lblIconoBusqueda
             // 
             this.lblIconoBusqueda.Font = new System.Drawing.Font("Segoe MDL2 Assets", 11F);
-            this.lblIconoBusqueda.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblIconoBusqueda.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
             this.lblIconoBusqueda.Location = new System.Drawing.Point(28, 89);
             this.lblIconoBusqueda.Name = "lblIconoBusqueda";
             this.lblIconoBusqueda.Size = new System.Drawing.Size(26, 25);
@@ -193,7 +193,7 @@
             // pnlContenido
             // 
             this.pnlContenido.AutoScroll = true;
-            this.pnlContenido.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(246)))), ((int)(((byte)(250)))));
+            this.pnlContenido.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(6)))), ((int)(((byte)(23)))));
             this.pnlContenido.Controls.Add(this.flpProductos);
             this.pnlContenido.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContenido.Location = new System.Drawing.Point(0, 142);
@@ -205,7 +205,7 @@
             // flpProductos
             // 
             this.flpProductos.AutoScroll = true;
-            this.flpProductos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(246)))), ((int)(((byte)(250)))));
+            this.flpProductos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(6)))), ((int)(((byte)(23)))));
             this.flpProductos.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flpProductos.Location = new System.Drawing.Point(18, 12);
             this.flpProductos.Name = "flpProductos";
@@ -217,7 +217,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(246)))), ((int)(((byte)(250)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(6)))), ((int)(((byte)(23)))));
             this.ClientSize = new System.Drawing.Size(1200, 760);
             this.Controls.Add(this.pnlContenido);
             this.Controls.Add(this.pnlHeader);

@@ -62,7 +62,7 @@
             // 
             // pnlAcceso
             // 
-            this.pnlAcceso.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(246)))), ((int)(((byte)(250)))));
+            this.pnlAcceso.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(6)))), ((int)(((byte)(23)))));
             this.pnlAcceso.Controls.Add(this.pnlTarjeta);
             this.pnlAcceso.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlAcceso.Location = new System.Drawing.Point(440, 0);
@@ -73,7 +73,7 @@
             // 
             // pnlTarjeta
             // 
-            this.pnlTarjeta.BackColor = System.Drawing.Color.White;
+            this.pnlTarjeta.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.pnlTarjeta.Controls.Add(this.lblBienvenida);
             this.pnlTarjeta.Controls.Add(this.lblAccesoDescripcion);
             this.pnlTarjeta.Controls.Add(this.pnlRoles);
@@ -89,7 +89,7 @@
             // 
             this.lblBienvenida.AutoSize = true;
             this.lblBienvenida.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
-            this.lblBienvenida.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(42)))), ((int)(((byte)(71)))));
+            this.lblBienvenida.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.lblBienvenida.Location = new System.Drawing.Point(36, 34);
             this.lblBienvenida.Name = "lblBienvenida";
             this.lblBienvenida.Size = new System.Drawing.Size(260, 41);
@@ -100,7 +100,7 @@
             // 
             this.lblAccesoDescripcion.AutoSize = true;
             this.lblAccesoDescripcion.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblAccesoDescripcion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblAccesoDescripcion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
             this.lblAccesoDescripcion.Location = new System.Drawing.Point(38, 82);
             this.lblAccesoDescripcion.Name = "lblAccesoDescripcion";
             this.lblAccesoDescripcion.Size = new System.Drawing.Size(300, 17);
@@ -109,7 +109,7 @@
             // 
             // pnlRoles
             // 
-            this.pnlRoles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(247)))));
+            this.pnlRoles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.pnlRoles.Controls.Add(this.btnRolAdministrador);
             this.pnlRoles.Controls.Add(this.btnRolCliente);
             this.pnlRoles.Location = new System.Drawing.Point(40, 120);
@@ -161,7 +161,7 @@
             // 
             this.lblCorreo.AutoSize = true;
             this.lblCorreo.Font = new System.Drawing.Font("Segoe UI", 8.75F, System.Drawing.FontStyle.Bold);
-            this.lblCorreo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblCorreo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.lblCorreo.Location = new System.Drawing.Point(0, 4);
             this.lblCorreo.Name = "lblCorreo";
             this.lblCorreo.Size = new System.Drawing.Size(108, 15);
@@ -182,7 +182,7 @@
             // 
             this.lblClave.AutoSize = true;
             this.lblClave.Font = new System.Drawing.Font("Segoe UI", 8.75F, System.Drawing.FontStyle.Bold);
-            this.lblClave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblClave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.lblClave.Location = new System.Drawing.Point(0, 78);
             this.lblClave.Name = "lblClave";
             this.lblClave.Size = new System.Drawing.Size(66, 15);
@@ -205,7 +205,7 @@
             this.btnVerClave.FlatAppearance.BorderSize = 0;
             this.btnVerClave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnVerClave.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.btnVerClave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.btnVerClave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
             this.btnVerClave.Location = new System.Drawing.Point(334, 99);
             this.btnVerClave.Name = "btnVerClave";
             this.btnVerClave.Size = new System.Drawing.Size(46, 25);
@@ -217,7 +217,7 @@
             // lblError
             // 
             this.lblError.Font = new System.Drawing.Font("Segoe UI", 8.75F);
-            this.lblError.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(28)))), ((int)(((byte)(28)))));
+            this.lblError.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(113)))), ((int)(((byte)(113)))));
             this.lblError.Location = new System.Drawing.Point(0, 142);
             this.lblError.Name = "lblError";
             this.lblError.Size = new System.Drawing.Size(380, 44);
@@ -227,7 +227,7 @@
             // 
             // btnIngresar
             // 
-            this.btnIngresar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(78)))), ((int)(((byte)(216)))));
+            this.btnIngresar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(130)))), ((int)(((byte)(246)))));
             this.btnIngresar.FlatAppearance.BorderSize = 0;
             this.btnIngresar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnIngresar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -254,7 +254,7 @@
             // lblClienteTitulo
             // 
             this.lblClienteTitulo.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblClienteTitulo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(42)))), ((int)(((byte)(71)))));
+            this.lblClienteTitulo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.lblClienteTitulo.Location = new System.Drawing.Point(0, 22);
             this.lblClienteTitulo.Name = "lblClienteTitulo";
             this.lblClienteTitulo.Size = new System.Drawing.Size(380, 36);
@@ -264,7 +264,7 @@
             // lblClienteDescripcion
             // 
             this.lblClienteDescripcion.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblClienteDescripcion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblClienteDescripcion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
             this.lblClienteDescripcion.Location = new System.Drawing.Point(0, 66);
             this.lblClienteDescripcion.Name = "lblClienteDescripcion";
             this.lblClienteDescripcion.Size = new System.Drawing.Size(360, 70);
@@ -273,7 +273,7 @@
             // 
             // btnVerCatalogo
             // 
-            this.btnVerCatalogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(78)))), ((int)(((byte)(216)))));
+            this.btnVerCatalogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(130)))), ((int)(((byte)(246)))));
             this.btnVerCatalogo.FlatAppearance.BorderSize = 0;
             this.btnVerCatalogo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnVerCatalogo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -298,7 +298,7 @@
             // 
             // pnlMarca
             // 
-            this.pnlMarca.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(42)))), ((int)(((byte)(71)))));
+            this.pnlMarca.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.pnlMarca.Controls.Add(this.pnlMonograma);
             this.pnlMarca.Controls.Add(this.lblMarca);
             this.pnlMarca.Controls.Add(this.lblMarcaSub);
@@ -320,7 +320,7 @@
             // 
             // pnlMonograma
             // 
-            this.pnlMonograma.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(158)))), ((int)(((byte)(11)))));
+            this.pnlMonograma.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(191)))), ((int)(((byte)(36)))));
             this.pnlMonograma.Controls.Add(this.lblMonograma);
             this.pnlMonograma.Location = new System.Drawing.Point(48, 48);
             this.pnlMonograma.Name = "pnlMonograma";
@@ -331,7 +331,7 @@
             // 
             this.lblMonograma.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblMonograma.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblMonograma.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(42)))), ((int)(((byte)(71)))));
+            this.lblMonograma.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(26)))), ((int)(((byte)(3)))));
             this.lblMonograma.Location = new System.Drawing.Point(0, 0);
             this.lblMonograma.Name = "lblMonograma";
             this.lblMonograma.Size = new System.Drawing.Size(46, 46);
@@ -384,7 +384,7 @@
             // lblIconoInventario
             // 
             this.lblIconoInventario.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
-            this.lblIconoInventario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(158)))), ((int)(((byte)(11)))));
+            this.lblIconoInventario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(191)))), ((int)(((byte)(36)))));
             this.lblIconoInventario.Location = new System.Drawing.Point(48, 420);
             this.lblIconoInventario.Name = "lblIconoInventario";
             this.lblIconoInventario.Size = new System.Drawing.Size(28, 28);
@@ -406,7 +406,7 @@
             // lblIconoVentas
             // 
             this.lblIconoVentas.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
-            this.lblIconoVentas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(158)))), ((int)(((byte)(11)))));
+            this.lblIconoVentas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(191)))), ((int)(((byte)(36)))));
             this.lblIconoVentas.Location = new System.Drawing.Point(48, 468);
             this.lblIconoVentas.Name = "lblIconoVentas";
             this.lblIconoVentas.Size = new System.Drawing.Size(28, 28);
@@ -428,7 +428,7 @@
             // lblIconoReportes
             // 
             this.lblIconoReportes.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
-            this.lblIconoReportes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(158)))), ((int)(((byte)(11)))));
+            this.lblIconoReportes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(191)))), ((int)(((byte)(36)))));
             this.lblIconoReportes.Location = new System.Drawing.Point(48, 516);
             this.lblIconoReportes.Name = "lblIconoReportes";
             this.lblIconoReportes.Size = new System.Drawing.Size(28, 28);
@@ -451,7 +451,7 @@
             // 
             this.lblMarcaPie.AutoSize = true;
             this.lblMarcaPie.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblMarcaPie.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.lblMarcaPie.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
             this.lblMarcaPie.Location = new System.Drawing.Point(48, 630);
             this.lblMarcaPie.Name = "lblMarcaPie";
             this.lblMarcaPie.Size = new System.Drawing.Size(228, 13);
@@ -463,7 +463,7 @@
             this.AcceptButton = this.btnIngresar;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(246)))), ((int)(((byte)(250)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(6)))), ((int)(((byte)(23)))));
             this.ClientSize = new System.Drawing.Size(1080, 680);
             this.Controls.Add(this.pnlAcceso);
             this.Controls.Add(this.pnlMarca);

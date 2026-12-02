@@ -48,7 +48,7 @@ namespace CIAlmaseg
             Tema.Subtitulo(lblContador);
             lblMarca.ForeColor = Tema.Marino;
             lblMarcaSub.ForeColor = Tema.TextoSuave;
-            lblMonograma.ForeColor = Tema.Marino;
+            lblMonograma.ForeColor = Tema.TextoSobreAmbar;
 
             CargarCategorias();
             CargarProductos();
@@ -199,7 +199,7 @@ ORDER BY p.nombre;";
             tarjeta.Width = 270;
             tarjeta.Height = 230;
             tarjeta.Margin = new Padding(10);
-            tarjeta.BackColor = Color.White;
+            tarjeta.BackColor = Tema.Blanco;
             Tema.Tarjeta(tarjeta);
 
             Panel iconoFondo = new Panel();

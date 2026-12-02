@@ -42,15 +42,17 @@ namespace CIAlmaseg
 
         private void ConfigurarGrafico(Chart grafico)
         {
-            grafico.BackColor = Color.White;
+            grafico.BackColor = Tema.Blanco;
             grafico.BorderlineColor = Tema.Borde;
             grafico.BorderlineDashStyle = ChartDashStyle.Solid;
             grafico.Palette = ChartColorPalette.None;
 
             ChartArea area = grafico.ChartAreas[0];
-            area.BackColor = Color.White;
+            area.BackColor = Tema.Blanco;
             area.AxisX.LabelStyle.Font = Tema.Fuente(8.5F);
             area.AxisY.LabelStyle.Font = Tema.Fuente(8.5F);
+            area.AxisX.LabelStyle.ForeColor = Tema.TextoSuave;
+            area.AxisY.LabelStyle.ForeColor = Tema.TextoSuave;
             area.AxisX.MajorGrid.LineColor = Color.Transparent;
             area.AxisY.MajorGrid.LineColor = Tema.Borde;
             area.AxisX.LineColor = Tema.Borde;

@@ -49,7 +49,7 @@
             // 
             // pnlSidebar
             // 
-            this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(42)))), ((int)(((byte)(71)))));
+            this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.pnlSidebar.Controls.Add(this.pnlNavegacion);
             this.pnlSidebar.Controls.Add(this.lblMenu);
             this.pnlSidebar.Controls.Add(this.pnlUsuario);
@@ -138,7 +138,7 @@
             // 
             // pnlAvatar
             // 
-            this.pnlAvatar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(158)))), ((int)(((byte)(11)))));
+            this.pnlAvatar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(191)))), ((int)(((byte)(36)))));
             this.pnlAvatar.Controls.Add(this.lblIniciales);
             this.pnlAvatar.Location = new System.Drawing.Point(16, 28);
             this.pnlAvatar.Name = "pnlAvatar";
@@ -170,7 +170,7 @@
             // 
             // pnlMonograma
             // 
-            this.pnlMonograma.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(158)))), ((int)(((byte)(11)))));
+            this.pnlMonograma.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(191)))), ((int)(((byte)(36)))));
             this.pnlMonograma.Controls.Add(this.lblMonograma);
             this.pnlMonograma.Location = new System.Drawing.Point(20, 26);
             this.pnlMonograma.Name = "pnlMonograma";
@@ -213,7 +213,7 @@
             // 
             // pnlPrincipal
             // 
-            this.pnlPrincipal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(246)))), ((int)(((byte)(250)))));
+            this.pnlPrincipal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(6)))), ((int)(((byte)(23)))));
             this.pnlPrincipal.Controls.Add(this.pnlContenido);
             this.pnlPrincipal.Controls.Add(this.pnlHeader);
             this.pnlPrincipal.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -225,7 +225,7 @@
             // pnlContenido
             // 
             this.pnlContenido.AutoScroll = true;
-            this.pnlContenido.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(246)))), ((int)(((byte)(250)))));
+            this.pnlContenido.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(6)))), ((int)(((byte)(23)))));
             this.pnlContenido.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContenido.Location = new System.Drawing.Point(0, 78);
             this.pnlContenido.Name = "pnlContenido";
@@ -235,7 +235,7 @@
             // 
             // pnlHeader
             // 
-            this.pnlHeader.BackColor = System.Drawing.Color.White;
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.pnlHeader.Controls.Add(this.lblFecha);
             this.pnlHeader.Controls.Add(this.lblSubtituloPagina);
             this.pnlHeader.Controls.Add(this.lblTituloPagina);
@@ -282,7 +282,7 @@
             // 
             // pnlLineaHeader
             // 
-            this.pnlLineaHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.pnlLineaHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.pnlLineaHeader.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlLineaHeader.Location = new System.Drawing.Point(0, 77);
             this.pnlLineaHeader.Name = "pnlLineaHeader";
@@ -293,7 +293,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(246)))), ((int)(((byte)(250)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(6)))), ((int)(((byte)(23)))));
             this.ClientSize = new System.Drawing.Size(1280, 760);
             this.Controls.Add(this.pnlPrincipal);
             this.Controls.Add(this.pnlSidebar);

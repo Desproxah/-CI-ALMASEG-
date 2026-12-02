@@ -33,6 +33,8 @@ namespace CIAlmaseg
             btnConfirmarVenta.Click += btnConfirmarVenta_Click;
             btnFacturaPdf.Click += btnFacturaPdf_Click;
             btnEnviarFactura.Click += btnEnviarFactura_Click;
+            dgvDetalleVenta.CellEndEdit += dgvDetalleVenta_CellEndEdit;
+            dgvDetalleVenta.KeyDown += dgvDetalleVenta_KeyDown;
             cmbProducto.SelectedIndexChanged += cmbProducto_SelectedIndexChanged;
             dgvHistorial.CellClick += dgvHistorial_CellClick;
             tabVentas.SelectedIndexChanged += tabVentas_SelectedIndexChanged;
@@ -60,6 +62,7 @@ namespace CIAlmaseg
             dgvDetalleVenta.DataSource = detalle;
             dgvDetalleVenta.Columns["id_producto"].Visible = false;
             dgvDetalleVenta.ClearSelection();
+            ConfigurarGridDetalle();
 
             productos = new DataTable();
             productos.Columns.Add("id_producto", typeof(int));
@@ -69,6 +72,114 @@ namespace CIAlmaseg
             productos.Columns.Add("precio", typeof(decimal));
             productos.Columns.Add("stock", typeof(int));
             productos.PrimaryKey = new DataColumn[] { productos.Columns["id_producto"] };
+        }
+
+        /* La columna Cantidad se puede editar directamente en la grilla:
+           el subtotal y el total se recalculan y se respeta el stock. */
+        private void ConfigurarGridDetalle()
+        {
+            dgvDetalleVenta.EditMode = DataGridViewEditMode.EditOnKeystrokeOrF2;
+            dgvDetalleVenta.AllowUserToAddRows = false;
+
+            dgvDetalleVenta.Columns["id_producto"].ReadOnly = true;
+            dgvDetalleVenta.Columns["Código"].ReadOnly = true;
+            dgvDetalleVenta.Columns["Producto"].ReadOnly = true;
+            dgvDetalleVenta.Columns["Cantidad"].ReadOnly = false;
+            dgvDetalleVenta.Columns["Cantidad"].DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleCenter;
+            dgvDetalleVenta.Columns["Precio unitario"].ReadOnly = true;
+            dgvDetalleVenta.Columns["Subtotal"].ReadOnly = true;
+            dgvDetalleVenta.Columns["Subtotal"].DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleRight;
+            dgvDetalleVenta.Columns["Precio unitario"].DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleRight;
+        }
+
+        private void dgvDetalleVenta_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            {
+                return;
+            }
+
+            if (dgvDetalleVenta.Columns[e.ColumnIndex].Name != "Cantidad")
+            {
+                return;
+            }
+
+            DataGridViewRow celda = dgvDetalleVenta.Rows[e.RowIndex];
+            DataRow fila = celda.DataBoundItem as DataRow;
+
+            if (fila == null)
+            {
+                return;
+            }
+
+            ValidarYRecalcular(fila);
+            celda.Selected = true;
+        }
+
+        /* Acepta la tecla Supr para quitar el producto seleccionado. */
+        private void dgvDetalleVenta_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Delete && dgvDetalleVenta.CurrentRow != null)
+            {
+                btnEliminarDetalle_Click(sender, e);
+                e.Handled = true;
+            }
+        }
+
+        /* Corrige la cantidad escrita en la grilla: debe ser un entero ≥ 1 y
+           no puede superar el stock restante del producto. */
+        private void ValidarYRecalcular(DataRow fila)
+        {
+            int idProducto = Convert.ToInt32(fila["id_producto"]);
+            decimal precio = Convert.ToDecimal(fila["Precio unitario"]);
+            int cantidad;
+
+            if (!int.TryParse(Convert.ToString(fila["Cantidad"]), out cantidad) || cantidad < 1)
+            {
+                MessageBox.Show(
+                    "La cantidad debe ser un número entero mayor o igual a 1.",
+                    "CI Almaseg", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cantidad = 1;
+            }
+
+            DataRow producto = productos.Rows.Find(idProducto);
+            int stock = producto == null ? 0 : Convert.ToInt32(producto["stock"]);
+            int enOtrasFilas = 0;
+
+            foreach (DataRow otra in detalle.Rows)
+            {
+                if (otra != fila && Convert.ToInt32(otra["id_producto"]) == idProducto)
+                {
+                    enOtrasFilas += Convert.ToInt32(otra["Cantidad"]);
+                }
+            }
+
+            int maximo = stock - enOtrasFilas;
+
+            if (cantidad > maximo)
+            {
+                MessageBox.Show(
+                    "Stock insuficiente. Solo hay " + Math.Max(0, maximo) +
+                    " unidades disponibles de este producto.",
+                    "CI Almaseg", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cantidad = Math.Max(1, maximo);
+            }
+
+            fila["Cantidad"] = cantidad;
+            fila["Subtotal"] = cantidad * precio;
+
+            ActualizarTotal();
+            dgvDetalleVenta.Refresh();
+
+            if (cmbProducto.SelectedValue != null &&
+                Convert.ToInt32(cmbProducto.SelectedValue) == idProducto)
+            {
+                lblStockActual.Text = "Stock disponible: " +
+                    Math.Max(0, maximo - cantidad) + " unidades";
+            }
         }
 
         private void CargarEmpleadoSesion()

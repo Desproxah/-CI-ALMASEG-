@@ -24,24 +24,30 @@ namespace CIAlmaseg.Clases
     /// </summary>
     public static class Tema
     {
-        public static readonly Color Marino = Color.FromArgb(14, 42, 71);
-        public static readonly Color MarinoClaro = Color.FromArgb(21, 62, 103);
-        public static readonly Color Azul = Color.FromArgb(29, 78, 216);
-        public static readonly Color AzulHover = Color.FromArgb(30, 64, 175);
-        public static readonly Color AzulSuave = Color.FromArgb(219, 234, 254);
-        public static readonly Color Ambar = Color.FromArgb(245, 158, 11);
-        public static readonly Color AmbarSuave = Color.FromArgb(254, 243, 199);
-        public static readonly Color Fondo = Color.FromArgb(244, 246, 250);
-        public static readonly Color Blanco = Color.White;
-        public static readonly Color Texto = Color.FromArgb(15, 23, 42);
-        public static readonly Color TextoSuave = Color.FromArgb(100, 116, 139);
-        public static readonly Color Borde = Color.FromArgb(226, 232, 240);
-        public static readonly Color Exito = Color.FromArgb(21, 128, 61);
-        public static readonly Color ExitoSuave = Color.FromArgb(220, 252, 231);
-        public static readonly Color Peligro = Color.FromArgb(185, 28, 28);
-        public static readonly Color PeligroSuave = Color.FromArgb(254, 226, 226);
-        public static readonly Color FilaAlterna = Color.FromArgb(248, 250, 252);
-        public static readonly Color GrisHover = Color.FromArgb(241, 245, 249);
+        /* Paleta oscura. Marino pasa a ser el acento de texto (legible sobre
+           fondo oscuro) y MarinoFondo el equivalente para superficies: sidebar,
+           encabezados de grilla y botones oscuros. */
+        public static readonly Color Marino = Color.FromArgb(56, 189, 248);
+        public static readonly Color MarinoClaro = Color.FromArgb(125, 211, 252);
+        public static readonly Color MarinoFondo = Color.FromArgb(30, 41, 59);
+        public static readonly Color Azul = Color.FromArgb(59, 130, 246);
+        public static readonly Color AzulHover = Color.FromArgb(37, 99, 235);
+        public static readonly Color AzulSuave = Color.FromArgb(30, 58, 138);
+        public static readonly Color Ambar = Color.FromArgb(251, 191, 36);
+        public static readonly Color AmbarSuave = Color.FromArgb(69, 26, 3);
+        public static readonly Color Fondo = Color.FromArgb(2, 6, 23);
+        public static readonly Color Superficie = Color.FromArgb(15, 23, 42);
+        public static readonly Color Blanco = Superficie;
+        public static readonly Color Texto = Color.FromArgb(241, 245, 249);
+        public static readonly Color TextoSuave = Color.FromArgb(148, 163, 184);
+        public static readonly Color Borde = Color.FromArgb(30, 41, 59);
+        public static readonly Color Exito = Color.FromArgb(74, 222, 128);
+        public static readonly Color ExitoSuave = Color.FromArgb(20, 52, 35);
+        public static readonly Color Peligro = Color.FromArgb(248, 113, 113);
+        public static readonly Color PeligroSuave = Color.FromArgb(69, 10, 10);
+        public static readonly Color FilaAlterna = Color.FromArgb(11, 18, 32);
+        public static readonly Color GrisHover = Color.FromArgb(30, 41, 59);
+        public static readonly Color TextoSobreAmbar = Color.FromArgb(69, 26, 3);
 
         private const string FuenteBase = "Segoe UI";
         private const string FuenteIconos = "Segoe MDL2 Assets";
@@ -173,7 +179,7 @@ namespace CIAlmaseg.Clases
 
                     if (caja.ReadOnly)
                     {
-                        caja.BackColor = Color.FromArgb(248, 250, 252);
+                        caja.BackColor = FilaAlterna;
                     }
                 }
                 else if (control is ComboBox)
@@ -342,46 +348,46 @@ namespace CIAlmaseg.Clases
                     boton.BackColor = Azul;
                     boton.ForeColor = Color.White;
                     boton.FlatAppearance.MouseOverBackColor = AzulHover;
-                    boton.FlatAppearance.MouseDownBackColor = Marino;
+                    boton.FlatAppearance.MouseDownBackColor = AzulSuave;
                     break;
 
                 case TipoBoton.Secundario:
-                    boton.BackColor = Blanco;
+                    boton.BackColor = Superficie;
                     boton.ForeColor = Texto;
                     boton.FlatAppearance.BorderSize = 1;
                     boton.FlatAppearance.BorderColor = Borde;
                     boton.FlatAppearance.MouseOverBackColor = GrisHover;
-                    boton.FlatAppearance.MouseDownBackColor = Borde;
+                    boton.FlatAppearance.MouseDownBackColor = MarinoFondo;
                     break;
 
                 case TipoBoton.Peligro:
-                    boton.BackColor = Color.White;
+                    boton.BackColor = Superficie;
                     boton.ForeColor = Peligro;
                     boton.FlatAppearance.BorderSize = 1;
-                    boton.FlatAppearance.BorderColor = Color.FromArgb(252, 165, 165);
-                    boton.FlatAppearance.MouseOverBackColor = Color.FromArgb(254, 242, 242);
-                    boton.FlatAppearance.MouseDownBackColor = PeligroSuave;
+                    boton.FlatAppearance.BorderColor = Color.FromArgb(127, 29, 29);
+                    boton.FlatAppearance.MouseOverBackColor = PeligroSuave;
+                    boton.FlatAppearance.MouseDownBackColor = Color.FromArgb(127, 29, 29);
                     break;
 
                 case TipoBoton.Oscuro:
-                    boton.BackColor = Marino;
+                    boton.BackColor = MarinoFondo;
                     boton.ForeColor = Color.White;
-                    boton.FlatAppearance.MouseOverBackColor = MarinoClaro;
-                    boton.FlatAppearance.MouseDownBackColor = Color.FromArgb(8, 26, 46);
+                    boton.FlatAppearance.MouseOverBackColor = Color.FromArgb(51, 65, 85);
+                    boton.FlatAppearance.MouseDownBackColor = Color.FromArgb(15, 23, 42);
                     break;
 
                 case TipoBoton.Claro:
-                    boton.BackColor = Color.FromArgb(226, 232, 240);
+                    boton.BackColor = Color.FromArgb(51, 65, 85);
                     boton.ForeColor = Texto;
-                    boton.FlatAppearance.MouseOverBackColor = Color.FromArgb(203, 213, 225);
-                    boton.FlatAppearance.MouseDownBackColor = Color.FromArgb(148, 163, 184);
+                    boton.FlatAppearance.MouseOverBackColor = Color.FromArgb(71, 85, 105);
+                    boton.FlatAppearance.MouseDownBackColor = Color.FromArgb(100, 116, 139);
                     break;
 
                 case TipoBoton.Ambar:
                     boton.BackColor = Ambar;
-                    boton.ForeColor = Marino;
-                    boton.FlatAppearance.MouseOverBackColor = Color.FromArgb(251, 191, 36);
-                    boton.FlatAppearance.MouseDownBackColor = Color.FromArgb(217, 119, 6);
+                    boton.ForeColor = Color.FromArgb(69, 26, 3);
+                    boton.FlatAppearance.MouseOverBackColor = Color.FromArgb(253, 230, 138);
+                    boton.FlatAppearance.MouseDownBackColor = Color.FromArgb(245, 158, 11);
                     boton.Font = Fuente(Math.Max(9F, boton.Font.SizeInPoints), FontStyle.Bold);
                     break;
 
@@ -389,7 +395,7 @@ namespace CIAlmaseg.Clases
                     boton.BackColor = Color.Transparent;
                     boton.ForeColor = TextoSuave;
                     boton.FlatAppearance.MouseOverBackColor = GrisHover;
-                    boton.FlatAppearance.MouseDownBackColor = Borde;
+                    boton.FlatAppearance.MouseDownBackColor = MarinoFondo;
                     break;
             }
 
@@ -451,9 +457,9 @@ namespace CIAlmaseg.Clases
             grid.RowTemplate.Height = 34;
             grid.Font = Fuente(9.25F);
 
-            grid.ColumnHeadersDefaultCellStyle.BackColor = Marino;
+            grid.ColumnHeadersDefaultCellStyle.BackColor = MarinoFondo;
             grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Marino;
+            grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(51, 65, 85);
             grid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
             grid.ColumnHeadersDefaultCellStyle.Font = Fuente(9.25F, FontStyle.Bold);
             grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 8, 0);

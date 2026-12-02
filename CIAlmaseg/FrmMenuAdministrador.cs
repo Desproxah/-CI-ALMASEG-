@@ -34,8 +34,8 @@ namespace CIAlmaseg
 
             lblMarca.ForeColor = Color.White;
             lblMarcaSub.ForeColor = Color.FromArgb(148, 163, 184);
-            lblMonograma.ForeColor = Tema.Marino;
-            lblMenu.ForeColor = Color.FromArgb(100, 116, 139);
+            lblMonograma.ForeColor = Tema.TextoSobreAmbar;
+            lblMenu.ForeColor = Color.FromArgb(148, 163, 184);
 
             Tema.Titulo(lblTituloPagina);
             lblTituloPagina.Font = Tema.Fuente(17F, FontStyle.Bold);
@@ -57,8 +57,8 @@ namespace CIAlmaseg
             btnCerrarSesion.BackColor = Color.Transparent;
             btnCerrarSesion.ForeColor = Color.FromArgb(252, 165, 165);
             btnCerrarSesion.FlatAppearance.BorderSize = 0;
-            btnCerrarSesion.FlatAppearance.MouseOverBackColor = Color.FromArgb(42, 67, 96);
-            btnCerrarSesion.FlatAppearance.MouseDownBackColor = Color.FromArgb(57, 82, 110);
+            btnCerrarSesion.FlatAppearance.MouseOverBackColor = Color.FromArgb(51, 65, 85);
+            btnCerrarSesion.FlatAppearance.MouseDownBackColor = Color.FromArgb(71, 85, 105);
             btnCerrarSesion.Text = "Cerrar sesión";
             btnCerrarSesion.Font = Tema.Fuente(9F);
             btnCerrarSesion.TextAlign = ContentAlignment.MiddleLeft;
@@ -205,7 +205,7 @@ namespace CIAlmaseg
             }
 
             opcion.Panel.BackColor = dentro
-                ? Color.FromArgb(23, 54, 86)
+                ? Color.FromArgb(51, 65, 85)
                 : Color.Transparent;
 
             opcion.Icono.ForeColor = dentro
@@ -218,7 +218,7 @@ namespace CIAlmaseg
             foreach (OpcionNav item in opciones)
             {
                 item.Activo = item == opcion;
-                item.Panel.BackColor = item.Activo ? Color.FromArgb(30, 58, 90) : Color.Transparent;
+                item.Panel.BackColor = item.Activo ? Color.FromArgb(30, 64, 175) : Color.Transparent;
                 item.Indicador.BackColor = item.Activo ? Tema.Ambar : Color.Transparent;
                 item.Icono.ForeColor = item.Activo ? Tema.Ambar : Color.FromArgb(148, 163, 184);
                 item.Texto.ForeColor = item.Activo ? Color.White : Color.FromArgb(203, 213, 225);
@@ -501,8 +501,8 @@ namespace CIAlmaseg
             flecha.TextAlign = ContentAlignment.MiddleCenter;
             flecha.BackColor = Color.Transparent;
 
-            EventHandler entrar = delegate { tarjeta.BackColor = Color.FromArgb(248, 250, 252); };
-            EventHandler salir = delegate { tarjeta.BackColor = Color.White; };
+            EventHandler entrar = delegate { tarjeta.BackColor = Tema.GrisHover; };
+            EventHandler salir = delegate { tarjeta.BackColor = Tema.Blanco; };
 
             tarjeta.MouseEnter += entrar;
             tarjeta.MouseLeave += salir;

@@ -50,7 +50,7 @@ namespace CIAlmaseg
             lblHero.ForeColor = Color.White;
             lblHeroDescripcion.ForeColor = Color.FromArgb(203, 213, 225);
             lblMarcaPie.ForeColor = Color.FromArgb(148, 163, 184);
-            lblMonograma.ForeColor = Tema.Marino;
+            lblMonograma.ForeColor = Tema.TextoSobreAmbar;
             lblTextoInventario.ForeColor = Color.White;
             lblTextoVentas.ForeColor = Color.White;
             lblTextoReportes.ForeColor = Color.White;
@@ -88,8 +88,8 @@ namespace CIAlmaseg
         {
             using (LinearGradientBrush fondo = new LinearGradientBrush(
                 pnlMarca.ClientRectangle,
-                Tema.Marino,
-                Tema.MarinoClaro,
+                Tema.Fondo,
+                Tema.MarinoFondo,
                 LinearGradientMode.Vertical))
             {
                 e.Graphics.FillRectangle(fondo, pnlMarca.ClientRectangle);
@@ -136,11 +136,11 @@ namespace CIAlmaseg
             pnlCredenciales.Visible = !cliente;
             pnlCliente.Visible = cliente;
 
-            btnRolAdministrador.BackColor = cliente ? Color.Transparent : Color.White;
+            btnRolAdministrador.BackColor = cliente ? Color.Transparent : Tema.MarinoFondo;
             btnRolAdministrador.ForeColor = cliente ? Tema.TextoSuave : Tema.Marino;
             btnRolAdministrador.Font = Tema.Fuente(9F, cliente ? FontStyle.Regular : FontStyle.Bold);
 
-            btnRolCliente.BackColor = cliente ? Color.White : Color.Transparent;
+            btnRolCliente.BackColor = cliente ? Tema.MarinoFondo : Color.Transparent;
             btnRolCliente.ForeColor = cliente ? Tema.Marino : Tema.TextoSuave;
             btnRolCliente.Font = Tema.Fuente(9F, cliente ? FontStyle.Bold : FontStyle.Regular);
 
