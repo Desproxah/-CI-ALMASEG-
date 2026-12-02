@@ -92,6 +92,51 @@ namespace CIAlmaseg.Clases
             return lista.ToArray();
         }
 
+        /* Traduce los errores SMTP comunes a un mensaje accionable. */
+        private static string ExplicarError(SmtpException error)
+        {
+            string texto = error.Message ?? string.Empty;
+            int codigo = (int)error.StatusCode;
+
+            if (codigo == 535 || texto.Contains("535") ||
+                texto.IndexOf("not accepted", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                texto.IndexOf("authentication", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return "Gmail rechazó las credenciales (535 Username and Password not accepted).\n\n" +
+                       "Gmail no admite la contraseña normal de la cuenta. Necesitas una " +
+                       "CONTRASEÑA DE APLICACIÓN:\n\n" +
+                       "  1. Activa la verificación en dos pasos en myaccount.google.com\n" +
+                       "  2. Busca \"Contraseñas de aplicación\" y genera una (16 caracteres)\n" +
+                       "  3. Pégala en CorreoSmtpClave de App.config\n\n" +
+                       "Usuario: " + Usuario;
+            }
+
+            if (codigo == 550 || texto.Contains("550"))
+            {
+                return "El servidor rechazó la dirección del destinatario o del remitente " +
+                       "(550). Revisa CorreoAdmin y CorreoSmtpDesde.\n\n" + texto;
+            }
+
+            if (codigo == 554 || texto.Contains("554"))
+            {
+                return "El servidor rechazó el mensaje (554). Puede ser por spam o por " +
+                       "falta de autenticación.\n\n" + texto;
+            }
+
+            if (error.InnerException is System.IO.IOException)
+            {
+                return "El servidor " + Host + ":" + Puerto + " cerró la conexión antes " +
+                       "de aceptar el envío.\n\n" +
+                       "Casi siempre es la CONTRASEÑA: Gmail no admite la contraseña " +
+                       "normal de la cuenta, exige una contraseña de aplicación " +
+                       "(myaccount.google.com → Contraseñas de aplicación, 16 caracteres).\n\n" +
+                       "Usuario: " + Usuario + "\n" +
+                       "Detalle: " + error.InnerException.Message;
+            }
+
+            return "No fue posible enviar el correo:\n\n" + texto;
+        }
+
         public static void Enviar(string asunto, string cuerpoHtml, string rutaAdjunto,
             params string[] destinatarios)
         {
@@ -135,7 +180,14 @@ namespace CIAlmaseg.Clases
                         cliente.Credentials = new NetworkCredential(Usuario, Clave);
                     }
 
-                    cliente.Send(mensaje);
+                    try
+                    {
+                        cliente.Send(mensaje);
+                    }
+                    catch (SmtpException error)
+                    {
+                        throw new InvalidOperationException(ExplicarError(error), error);
+                    }
                 }
             }
         }
