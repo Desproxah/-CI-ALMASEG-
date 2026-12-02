@@ -57,6 +57,8 @@
             this.chtVentasEmpleado = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.lblVentasEmpleado = new System.Windows.Forms.Label();
             this.btnCerrar = new System.Windows.Forms.Button();
+            this.btnExportarPdf = new System.Windows.Forms.Button();
+            this.btnEnviarInforme = new System.Windows.Forms.Button();
             this.pnlEncabezado.SuspendLayout();
             this.pnlFiltros.SuspendLayout();
             this.pnlTotalVendido.SuspendLayout();
@@ -319,11 +321,35 @@
             this.btnCerrar.UseVisualStyleBackColor = true;
             this.btnCerrar.Click += new System.EventHandler(this.btnCerrar_Click);
             // 
+            // btnExportarPdf
+            // 
+            this.btnExportarPdf.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExportarPdf.Location = new System.Drawing.Point(35, 625);
+            this.btnExportarPdf.Name = "btnExportarPdf";
+            this.btnExportarPdf.Size = new System.Drawing.Size(220, 40);
+            this.btnExportarPdf.TabIndex = 12;
+            this.btnExportarPdf.Text = "Exportar informe PDF";
+            this.btnExportarPdf.UseVisualStyleBackColor = true;
+            this.btnExportarPdf.Click += new System.EventHandler(this.btnExportarPdf_Click);
+            // 
+            // btnEnviarInforme
+            // 
+            this.btnEnviarInforme.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEnviarInforme.Location = new System.Drawing.Point(265, 625);
+            this.btnEnviarInforme.Name = "btnEnviarInforme";
+            this.btnEnviarInforme.Size = new System.Drawing.Size(220, 40);
+            this.btnEnviarInforme.TabIndex = 13;
+            this.btnEnviarInforme.Text = "Enviar informe por correo";
+            this.btnEnviarInforme.UseVisualStyleBackColor = true;
+            this.btnEnviarInforme.Click += new System.EventHandler(this.btnEnviarInforme_Click);
+            // 
             // FrmReportes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1381, 763);
+            this.Controls.Add(this.btnEnviarInforme);
+            this.Controls.Add(this.btnExportarPdf);
             this.Controls.Add(this.lblVentasEmpleado);
             this.Controls.Add(this.chtVentasEmpleado);
             this.Controls.Add(this.lblVentasMes);
@@ -383,5 +409,7 @@
         private System.Windows.Forms.DataVisualization.Charting.Chart chtVentasEmpleado;
         private System.Windows.Forms.Label lblVentasEmpleado;
         private System.Windows.Forms.Button btnCerrar;
+        private System.Windows.Forms.Button btnExportarPdf;
+        private System.Windows.Forms.Button btnEnviarInforme;
     }
 }

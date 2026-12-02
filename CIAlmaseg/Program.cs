@@ -19,6 +19,10 @@ namespace CIAlmaseg
             CultureInfo.DefaultThreadCurrentCulture = cultura;
             CultureInfo.DefaultThreadCurrentUICulture = cultura;
 
+            /* Licencia QuestPDF (Community) para generar los PDF de
+               facturas e informes de ventas. */
+            QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);

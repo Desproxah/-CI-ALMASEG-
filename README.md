@@ -1,8 +1,18 @@
 # CI Almaseg - Gestión de ferretería
 
 Aplicación de escritorio para la ferretería **CI Almaseg S.A.S.**, desarrollada en
-Windows Forms con .NET Framework 4.8. Incluye autenticación, panel administrativo,
-gestión de categorías, productos y proveedores, además del catálogo de productos.
+Windows Forms con .NET Framework 4.8. Incluye autenticación por roles, panel
+administrativo, gestión de categorías, productos, proveedores, clientes, compras,
+ventas y reportes, además del catálogo de productos.
+
+**Novedades:**
+
+- **Facturación en PDF**: al confirmar una venta se genera la factura (QuestPDF) y
+  puede enviarse por correo al cliente y al administrador.
+- **Informes de ventas en PDF**: desde Reportes se exporta o envía por correo el
+  informe del período consultado, con las gráficas incluidas.
+- **Rol VENDEDOR**: acceso restringido a Inicio, Ventas, Clientes, Productos,
+  Categorías y Reportes (sin Compras, Proveedores ni Empleados).
 
 La base de datos corre en **SQL Server LocalDB**, un motor de SQL Server que se
 ejecuta bajo demanda en el equipo. No requiere Docker, no instala un servicio de
@@ -64,8 +74,55 @@ Para preparar la base de datos sin abrir la aplicación:
 | andrea.lopez@cialmaseg.com | Ventas123* | VENDEDOR |
 | inventario@cialmaseg.com | Inventario123* | ENCARGADO_INVENTARIO |
 
-Solo el rol **ADMINISTRADOR** entra al panel administrativo. El catálogo se puede
-abrir desde la pantalla de acceso sin iniciar sesión.
+Solo los roles **ADMINISTRADOR** y **VENDEDOR** entran al panel administrativo; el
+vendedor ve únicamente Inicio, Ventas, Clientes, Productos, Categorías y Reportes.
+El catálogo se puede abrir desde la pantalla de acceso sin iniciar sesión.
+
+## Facturación e informes en PDF
+
+Los PDF se generan con [QuestPDF](https://www.questpdf.com/) (licencia Community,
+incluida en `packages\`). Los archivos quedan en:
+
+| Documento | Ruta |
+| --- | --- |
+| Facturas | `%LOCALAPPDATA%\CIAlmaseg\facturas\VENTA-00001.pdf` |
+| Informes de ventas | `%LOCALAPPDATA%\CIAlmaseg\informes\informe-ventas_2026-01-01_2026-12-31.pdf` |
+
+- **Ventas**: al confirmar una venta, la aplicación ofrece generar la factura y
+  enviarla por correo. También hay botones *Factura PDF* y *Enviar por correo* en
+  la pestaña **Historial de ventas**.
+- **Reportes**: botones *Exportar informe PDF* y *Enviar informe por correo*
+  generan el informe del período filtrado (incluye las gráficas de pantalla).
+
+Si el correo no está configurado, el PDF **se genera igualmente** y la aplicación
+avisa de que falta configurar el SMTP.
+
+## Configuración del correo (SMTP)
+
+Edita `CIAlmaseg\App.config` (se copia a `dist\CIAlmaseg\CIAlmaseg.exe.config`):
+
+```xml
+<add key="CorreoSmtpHost" value="smtp.gmail.com" />
+<add key="CorreoSmtpPuerto" value="587" />
+<add key="CorreoSmtpUsuario" value="tu-correo@gmail.com" />
+<add key="CorreoSmtpClave" value="contraseña-de-aplicación" />
+<add key="CorreoSmtpDesde" value="tu-correo@gmail.com" />
+<add key="CorreoAdmin" value="admin@cialmaseg.com" />
+```
+
+Cada valor puede sobrescribirse con una variable de entorno (tiene prioridad):
+
+| App.config | Variable de entorno |
+| --- | --- |
+| `CorreoSmtpHost` | `CIALMASEG_SMTP_HOST` |
+| `CorreoSmtpPuerto` | `CIALMASEG_SMTP_PUERTO` |
+| `CorreoSmtpUsuario` | `CIALMASEG_SMTP_USUARIO` |
+| `CorreoSmtpClave` | `CIALMASEG_SMTP_CLAVE` |
+| `CorreoSmtpDesde` | `CIALMASEG_SMTP_DESDE` |
+| `CorreoAdmin` | `CIALMASEG_CORREO_ADMIN` |
+
+Con Gmail usa una **contraseña de aplicación** (no tu contraseña normal) y con
+Outlook/Hotmail la opción SMTP. El envío usa SSL en el puerto indicado.
 
 ## Scripts disponibles
 
@@ -73,7 +130,8 @@ abrir desde la pantalla de acceso sin iniciar sesión.
 | --- | --- |
 | `scripts\start.ps1` | Prepara la base, compila si hace falta y abre la aplicación. Usa `-SkipApp` para no abrirla. |
 | `scripts\init-db.ps1` | Inicia LocalDB, crea la base si no existe y aplica migraciones. |
-| `scripts\build-app.ps1` | Compila la solución y copia el resultado a `dist\CIAlmaseg`. |
+| `scripts\build-app.ps1` | Restaura los paquetes NuGet, compila la solución y copia el resultado a `dist\CIAlmaseg`. |
+| `scripts\restore-packages.ps1` | Descarga QuestPDF y sus dependencias a `packages\` si faltan. |
 | `scripts\run-app.ps1` | Abre el ejecutable ya compilado. |
 | `scripts\stop.ps1` | Detiene LocalDB. Los datos se conservan. |
 | `scripts\reset-db.ps1` | Elimina la base y vuelve a cargar los datos de demostración. Pierdes los cambios actuales; pide confirmación y acepta `-Force` para omitirla. |
@@ -113,6 +171,7 @@ un SQL Server completo.
 ```text
 CIAlmaseg\
   CIAlmaseg\        Proyecto WinForms (.NET Framework 4.8)
+  packages\         Paquetes NuGet (QuestPDF y dependencias)
   database\         Script de creación y datos + migraciones
   scripts\          Automatización local (LocalDB, compilación y ejecución)
   dist\             Salida compilada (se genera, no se versiona)
@@ -153,14 +212,17 @@ Revisa el archivo de log en `%LOCALAPPDATA%\CIAlmaseg\logs`.
 
 ## Alcance actual
 
-- Funcional: inicio de sesión, panel administrativo, categorías, productos,
-  proveedores y catálogo.
-- Solo interfaz (sin lógica conectada): clientes, empleados, compras, ventas y
-  reportes.
+- Funcional: inicio de sesión por roles (administrador y vendedor), panel
+  administrativo, categorías, productos, proveedores, clientes, compras, ventas,
+  reportes y catálogo.
+- Facturas de venta en PDF con envío por correo al cliente y al administrador.
+- Informes de ventas en PDF con envío por correo al administrador.
+- Rol VENDEDOR con módulos restringidos.
 
 ## Notas
 
-- No se usan librerías externas de interfaz.
+- No se usan librerías externas de interfaz. QuestPDF se usa solo para generar
+  los PDF (licencia Community).
 - Las contraseñas de demostración se guardan como SHA-256 sin sal. Para producción
   se recomienda usar un esquema con sal (PBKDF2, bcrypt o similar).
 - El proyecto no requiere Docker.

@@ -31,9 +31,14 @@ namespace CIAlmaseg
             btnEliminarDetalle.Click += btnEliminarDetalle_Click;
             btnNueva.Click += btnNueva_Click;
             btnConfirmarVenta.Click += btnConfirmarVenta_Click;
+            btnFacturaPdf.Click += btnFacturaPdf_Click;
+            btnEnviarFactura.Click += btnEnviarFactura_Click;
             cmbProducto.SelectedIndexChanged += cmbProducto_SelectedIndexChanged;
             dgvHistorial.CellClick += dgvHistorial_CellClick;
             tabVentas.SelectedIndexChanged += tabVentas_SelectedIndexChanged;
+
+            Tema.EstilizarBoton(btnFacturaPdf, TipoBoton.Secundario);
+            Tema.EstilizarBoton(btnEnviarFactura, TipoBoton.Primario);
 
             CargarEmpleadoSesion();
             CargarClientes();
@@ -401,14 +406,31 @@ VALUES (@venta, @producto, @cantidad, @precio);", conexion, transaccion);
                     total += Convert.ToDecimal(fila["Subtotal"]);
                 }
 
-                MessageBox.Show(
-                    "Venta #" + idVenta + " registrada correctamente.\n" +
+                string mensaje = "Venta #" + idVenta + " registrada correctamente.\n" +
                     (estado == "CANCELADA"
                         ? "Estado: CANCELADA (sin movimiento de inventario)."
-                        : "Total: " + Tema.FormatearMoneda(total)),
-                    "CI Almaseg",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                        : "Total: " + Tema.FormatearMoneda(total));
+
+                /* Ofrece generar la factura en PDF y enviarla por correo
+                   al cliente y al administrador. */
+                if (estado != "CANCELADA")
+                {
+                    DialogResult respuesta = MessageBox.Show(
+                        mensaje + "\n\n¿Deseas generar la factura en PDF y enviarla por correo?",
+                        "CI Almaseg",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question);
+
+                    if (respuesta == DialogResult.Yes)
+                    {
+                        GenerarYEnviarFactura(idVenta);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show(mensaje, "CI Almaseg",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
 
                 LimpiarVenta();
                 CargarHistorial();
@@ -536,6 +558,123 @@ ORDER BY p.nombre;";
 
         private void lblTotal_Click(object sender, EventArgs e)
         {
+        }
+
+        /* ===================== FACTURA EN PDF ===================== */
+
+        private int VentaSeleccionada()
+        {
+            if (dgvHistorial.CurrentRow == null)
+            {
+                MessageBox.Show("Selecciona una venta del historial.");
+                return 0;
+            }
+
+            return Convert.ToInt32(dgvHistorial.CurrentRow.Cells["Venta"].Value);
+        }
+
+        private void btnFacturaPdf_Click(object sender, EventArgs e)
+        {
+            int idVenta = VentaSeleccionada();
+
+            if (idVenta == 0)
+            {
+                return;
+            }
+
+            try
+            {
+                string ruta = FacturaPdf.Generar(idVenta);
+                System.Diagnostics.Process.Start(ruta);
+            }
+            catch (Exception error)
+            {
+                MessageBox.Show(
+                    "No fue posible generar la factura en PDF:\n\n" + error.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnEnviarFactura_Click(object sender, EventArgs e)
+        {
+            int idVenta = VentaSeleccionada();
+
+            if (idVenta == 0)
+            {
+                return;
+            }
+
+            GenerarYEnviarFactura(idVenta);
+        }
+
+        /* Genera el PDF de la venta y lo envía por correo al cliente y
+           al administrador. Si el SMTP no está configurado, deja el PDF
+           guardado y avisa qué falta. */
+        private void GenerarYEnviarFactura(int idVenta)
+        {
+            try
+            {
+                string ruta = FacturaPdf.Generar(idVenta);
+
+                if (!CorreoService.EstaConfigurado)
+                {
+                    MessageBox.Show(
+                        "Factura generada en:\n" + ruta + "\n\n" +
+                        CorreoService.MensajeSinConfigurar,
+                        "CI Almaseg",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    return;
+                }
+
+                string correoCliente = FacturaPdf.CorreoDelCliente(idVenta);
+
+                CorreoService.Enviar(
+                    "Factura de venta #" + idVenta.ToString("D5") + " · CI Almaseg",
+                    CuerpoFacturaHtml(idVenta),
+                    ruta,
+                    correoCliente,
+                    CorreoService.CorreoAdmin);
+
+                MessageBox.Show(
+                    "Factura generada y enviada por correo al cliente" +
+                    (string.IsNullOrWhiteSpace(correoCliente) ? " (sin correo registrado)" : "") +
+                    " y al administrador.\n\nArchivo: " + ruta,
+                    "CI Almaseg",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (InvalidOperationException error)
+            {
+                MessageBox.Show(error.Message, "CI Almaseg",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception error)
+            {
+                MessageBox.Show(
+                    "No fue posible generar o enviar la factura:\n\n" + error.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private static string CuerpoFacturaHtml(int idVenta)
+        {
+            return
+                "<div style=\"font-family:Segoe UI,Arial,sans-serif;color:#0F172A;\">" +
+                "<div style=\"background:#0E2A47;color:#FFFFFF;padding:16px;\">" +
+                "<span style=\"font-size:20px;font-weight:bold;\">CI ALMASEG</span><br/>" +
+                "<span style=\"color:#F59E0B;font-size:12px;\">FERRETERÍA &amp; SUMINISTROS</span>" +
+                "</div>" +
+                "<p style=\"font-size:14px;\">Hola,</p>" +
+                "<p style=\"font-size:14px;\">Adjuntamos la factura de la venta " +
+                "<strong>#" + idVenta.ToString("D5") + "</strong> registrada en CI Almaseg.</p>" +
+                "<p style=\"font-size:13px;color:#64748B;\">Este mensaje fue generado " +
+                "automáticamente por la aplicación. Responder a este correo no es monitoreado.</p>" +
+                "</div>";
         }
 
         private void btnCancelar_Click(object sender, EventArgs e)

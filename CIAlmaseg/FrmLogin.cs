@@ -231,7 +231,7 @@ WHERE u.correo = @correo
                         string correoUsuario = lector["correo"].ToString();
                         string rol = lector["rol"].ToString();
 
-                        if (!string.Equals(rol, "ADMINISTRADOR", StringComparison.OrdinalIgnoreCase))
+                        if (!SesionActual.PuedeEntrarAlPanel(rol))
                         {
                             MostrarError("Tu rol no tiene acceso al panel administrativo. Puedes consultar el catálogo.");
                             return;

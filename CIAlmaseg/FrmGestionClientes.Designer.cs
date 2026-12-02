@@ -40,6 +40,8 @@
             this.txtNombre = new System.Windows.Forms.TextBox();
             this.lblTelefono = new System.Windows.Forms.Label();
             this.txtTelefono = new System.Windows.Forms.TextBox();
+            this.lblCorreo = new System.Windows.Forms.Label();
+            this.txtCorreo = new System.Windows.Forms.TextBox();
             this.lblCiudad = new System.Windows.Forms.Label();
             this.txtCiudad = new System.Windows.Forms.TextBox();
             this.txtDireccion = new System.Windows.Forms.TextBox();
@@ -65,6 +67,8 @@
             this.pnlFormulario.Controls.Add(this.txtDireccion);
             this.pnlFormulario.Controls.Add(this.txtCiudad);
             this.pnlFormulario.Controls.Add(this.lblCiudad);
+            this.pnlFormulario.Controls.Add(this.txtCorreo);
+            this.pnlFormulario.Controls.Add(this.lblCorreo);
             this.pnlFormulario.Controls.Add(this.txtTelefono);
             this.pnlFormulario.Controls.Add(this.lblTelefono);
             this.pnlFormulario.Controls.Add(this.txtNombre);
@@ -182,6 +186,23 @@
             this.txtTelefono.Size = new System.Drawing.Size(280, 20);
             this.txtTelefono.TabIndex = 7;
             // 
+            // lblCorreo
+            // 
+            this.lblCorreo.AutoSize = true;
+            this.lblCorreo.Location = new System.Drawing.Point(30, 175);
+            this.lblCorreo.Name = "lblCorreo";
+            this.lblCorreo.Size = new System.Drawing.Size(94, 13);
+            this.lblCorreo.TabIndex = 16;
+            this.lblCorreo.Text = "Correo (opcional)";
+            // 
+            // txtCorreo
+            // 
+            this.txtCorreo.Location = new System.Drawing.Point(30, 200);
+            this.txtCorreo.MaxLength = 120;
+            this.txtCorreo.Name = "txtCorreo";
+            this.txtCorreo.Size = new System.Drawing.Size(280, 20);
+            this.txtCorreo.TabIndex = 17;
+            // 
             // lblCiudad
             // 
             this.lblCiudad.AutoSize = true;
@@ -220,7 +241,7 @@
             this.chkEstado.AutoSize = true;
             this.chkEstado.Checked = true;
             this.chkEstado.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkEstado.Location = new System.Drawing.Point(30, 210);
+            this.chkEstado.Location = new System.Drawing.Point(350, 201);
             this.chkEstado.Name = "chkEstado";
             this.chkEstado.Size = new System.Drawing.Size(90, 17);
             this.chkEstado.TabIndex = 12;
@@ -231,7 +252,7 @@
             // 
             this.btnNuevo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNuevo.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNuevo.Location = new System.Drawing.Point(420, 220);
+            this.btnNuevo.Location = new System.Drawing.Point(420, 245);
             this.btnNuevo.Name = "btnNuevo";
             this.btnNuevo.Size = new System.Drawing.Size(150, 45);
             this.btnNuevo.TabIndex = 13;
@@ -242,7 +263,7 @@
             // 
             this.btnCancelar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancelar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCancelar.Location = new System.Drawing.Point(590, 220);
+            this.btnCancelar.Location = new System.Drawing.Point(590, 245);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size = new System.Drawing.Size(150, 45);
             this.btnCancelar.TabIndex = 14;
@@ -254,7 +275,7 @@
             // 
             this.btnGuardar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnGuardar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnGuardar.Location = new System.Drawing.Point(760, 220);
+            this.btnGuardar.Location = new System.Drawing.Point(760, 245);
             this.btnGuardar.Name = "btnGuardar";
             this.btnGuardar.Size = new System.Drawing.Size(190, 45);
             this.btnGuardar.TabIndex = 15;
@@ -312,6 +333,8 @@
         private System.Windows.Forms.Label lblCiudad;
         private System.Windows.Forms.TextBox txtTelefono;
         private System.Windows.Forms.Label lblTelefono;
+        private System.Windows.Forms.TextBox txtCorreo;
+        private System.Windows.Forms.Label lblCorreo;
         private System.Windows.Forms.TextBox txtNombre;
         private System.Windows.Forms.Label lblNombre;
         private System.Windows.Forms.Button btnGuardar;

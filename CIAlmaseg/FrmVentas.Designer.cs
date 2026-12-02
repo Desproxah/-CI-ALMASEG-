@@ -64,6 +64,8 @@
             this.lblDetalleTitulo = new System.Windows.Forms.Label();
             this.dgvDetalleHistorial = new System.Windows.Forms.DataGridView();
             this.lblResumenHistorial = new System.Windows.Forms.Label();
+            this.btnFacturaPdf = new System.Windows.Forms.Button();
+            this.btnEnviarFactura = new System.Windows.Forms.Button();
             this.pnlEncabezado.SuspendLayout();
             this.tabVentas.SuspendLayout();
             this.paginaNueva.SuspendLayout();
@@ -138,6 +140,8 @@
             // 
             // paginaHistorial
             // 
+            this.paginaHistorial.Controls.Add(this.btnEnviarFactura);
+            this.paginaHistorial.Controls.Add(this.btnFacturaPdf);
             this.paginaHistorial.Controls.Add(this.lblResumenHistorial);
             this.paginaHistorial.Controls.Add(this.dgvDetalleHistorial);
             this.paginaHistorial.Controls.Add(this.lblDetalleTitulo);
@@ -481,6 +485,26 @@
             this.lblResumenHistorial.TabIndex = 4;
             this.lblResumenHistorial.Text = "0 ventas · $ 0 acumulado";
             // 
+            // btnFacturaPdf
+            // 
+            this.btnFacturaPdf.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFacturaPdf.Location = new System.Drawing.Point(1046, 577);
+            this.btnFacturaPdf.Name = "btnFacturaPdf";
+            this.btnFacturaPdf.Size = new System.Drawing.Size(175, 40);
+            this.btnFacturaPdf.TabIndex = 5;
+            this.btnFacturaPdf.Text = "Factura PDF";
+            this.btnFacturaPdf.UseVisualStyleBackColor = true;
+            // 
+            // btnEnviarFactura
+            // 
+            this.btnEnviarFactura.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEnviarFactura.Location = new System.Drawing.Point(1231, 577);
+            this.btnEnviarFactura.Name = "btnEnviarFactura";
+            this.btnEnviarFactura.Size = new System.Drawing.Size(185, 40);
+            this.btnEnviarFactura.TabIndex = 6;
+            this.btnEnviarFactura.Text = "Enviar por correo";
+            this.btnEnviarFactura.UseVisualStyleBackColor = true;
+            // 
             // FrmVentas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -552,5 +576,7 @@
         private System.Windows.Forms.Label lblDetalleTitulo;
         private System.Windows.Forms.DataGridView dgvDetalleHistorial;
         private System.Windows.Forms.Label lblResumenHistorial;
+        private System.Windows.Forms.Button btnFacturaPdf;
+        private System.Windows.Forms.Button btnEnviarFactura;
     }
 }

@@ -7,6 +7,7 @@ $servidor = "(localdb)\MSSQLLocalDB"
 $baseDatos = "Ci.Almaseg.Ferreteria.Final"
 $scriptDatos = Join-Path $root "database\Ci.Almaseg.Ferreteria.Final_Datos.sql"
 $migracion = Join-Path $root "database\migrations\001_hash_passwords.sql"
+$migracion2 = Join-Path $root "database\migrations\002_correo_cliente.sql"
 
 . (Join-Path $PSScriptRoot "common.ps1")
 
@@ -33,7 +34,18 @@ else {
             throw "No fue posible aplicar la migración de contraseñas."
         }
     }
-    else {
+
+    $correoPendiente = (& $sqlcmd -S $servidor -E -d $baseDatos -h -1 -W -Q "SET NOCOUNT ON; SELECT CASE WHEN COL_LENGTH('tbl.cliente', 'correo') IS NULL THEN 1 ELSE 0 END;" | Out-String).Trim()
+
+    if ($correoPendiente -ne "0") {
+        Write-Host "Aplicando migración de correo de clientes..." -ForegroundColor Yellow
+        & $sqlcmd -S $servidor -E -b -I -f 65001 -i $migracion2
+        if ($LASTEXITCODE -ne 0) {
+            throw "No fue posible aplicar la migración de correo de clientes."
+        }
+    }
+
+    if ($pendientes -eq "0" -and $correoPendiente -eq "0") {
         Write-Host "Las migraciones están al día." -ForegroundColor Green
     }
 }

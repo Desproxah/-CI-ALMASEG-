@@ -107,6 +107,7 @@ CREATE TABLE tbl.cliente (
     numero_documento  VARCHAR(30) NOT NULL,
     nombre            VARCHAR(120) NOT NULL,
     telefono          VARCHAR(20) NULL,
+    correo            VARCHAR(120) NULL,
     direccion         VARCHAR(200) NULL,
     ciudad            VARCHAR(80) NULL,
     estado            BIT NOT NULL CONSTRAINT df_cliente_estado DEFAULT (1),
@@ -365,13 +366,13 @@ VALUES
 (6,'CEDULA','1032444006','Encargado de Inventario','3005550106','inventario@cialmaseg.com','ENCARGADO_INVENTARIO',1);
 GO
 
-INSERT INTO tbl.cliente(tipo_documento,numero_documento,nombre,telefono,direccion,ciudad,estado) VALUES
-('NIT','901345678-2','Constructora El Poblado S.A.S.','6044441200','Carrera 43A # 10-35','Medellín',1),
-('NIT','900876543-1','Reparaciones Envigado S.A.S.','6043321177','Calle 37 Sur # 25-18','Envigado',1),
-('CEDULA','1032456789','Cliente mostrador 001','3005550148','Carrera 40 # 38 Sur-20','Envigado',1),
-('NIT','901112233-4','Servicios Técnicos del Sur S.A.S.','3155559080','Calle 49 Sur # 43A-12','Sabaneta',1),
-('CEDULA','1019001001','Julián Torres','3015550188','Calle 32 # 42-10','Medellín',1),
-('NIT','901445566-7','Obras Menores del Aburrá S.A.S.','6045550140','Carrera 48 # 18 Sur-40','Itagüí',1);
+INSERT INTO tbl.cliente(tipo_documento,numero_documento,nombre,telefono,correo,direccion,ciudad,estado) VALUES
+('NIT','901345678-2','Constructora El Poblado S.A.S.','6044441200','compras@constructoraelpoblado.co','Carrera 43A # 10-35','Medellín',1),
+('NIT','900876543-1','Reparaciones Envigado S.A.S.','6043321177','admin@reparacionesenvigado.co','Calle 37 Sur # 25-18','Envigado',1),
+('CEDULA','1032456789','Cliente mostrador 001','3005550148','mostrador001@correo.com','Carrera 40 # 38 Sur-20','Envigado',1),
+('NIT','901112233-4','Servicios Técnicos del Sur S.A.S.','3155559080','soporte@servicostecnicosdelsur.co','Calle 49 Sur # 43A-12','Sabaneta',1),
+('CEDULA','1019001001','Julián Torres','3015550188','julian.torres@correo.com','Calle 32 # 42-10','Medellín',1),
+('NIT','901445566-7','Obras Menores del Aburrá S.A.S.','6045550140','gerencia@obrasmenoresaburra.co','Carrera 48 # 18 Sur-40','Itagüí',1);
 GO
 
 INSERT INTO tbl.categoria(nombre,descripcion,estado) VALUES

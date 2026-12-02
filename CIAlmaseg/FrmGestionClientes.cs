@@ -64,6 +64,7 @@ SELECT
     c.numero_documento AS [Número de documento],
     c.nombre AS Nombre,
     c.telefono AS Teléfono,
+    c.correo AS Correo,
     c.ciudad AS Ciudad,
     c.direccion AS Dirección,
     CASE c.estado WHEN 1 THEN 'Activo' ELSE 'Inactivo' END AS Estado
@@ -104,6 +105,9 @@ ORDER BY c.nombre;";
             txtTelefono.Text = fila.Cells["Teléfono"].Value == null
                 ? string.Empty
                 : fila.Cells["Teléfono"].Value.ToString();
+            txtCorreo.Text = fila.Cells["Correo"].Value == null
+                ? string.Empty
+                : fila.Cells["Correo"].Value.ToString();
             txtCiudad.Text = fila.Cells["Ciudad"].Value == null
                 ? string.Empty
                 : fila.Cells["Ciudad"].Value.ToString();
@@ -128,6 +132,7 @@ ORDER BY c.nombre;";
             txtNumeroDocumento.Clear();
             txtNombre.Clear();
             txtTelefono.Clear();
+            txtCorreo.Clear();
             txtCiudad.Clear();
             txtDireccion.Clear();
             chkEstado.Checked = true;
@@ -163,6 +168,15 @@ ORDER BY c.nombre;";
                 return;
             }
 
+            string correo = txtCorreo.Text.Trim();
+
+            if (!string.IsNullOrWhiteSpace(correo) && !correo.Contains("@"))
+            {
+                MessageBox.Show("El correo electrónico no es válido.");
+                txtCorreo.Focus();
+                return;
+            }
+
             try
             {
                 using (SqlConnection conexion = new Conexion().AbrirConexion())
@@ -173,9 +187,9 @@ ORDER BY c.nombre;";
                     {
                         consulta = @"
 INSERT INTO tbl.cliente
-    (tipo_documento, numero_documento, nombre, telefono, direccion, ciudad, estado)
+    (tipo_documento, numero_documento, nombre, telefono, correo, direccion, ciudad, estado)
 VALUES
-    (@tipo, @documento, @nombre, @telefono, @direccion, @ciudad, @estado);";
+    (@tipo, @documento, @nombre, @telefono, @correo, @direccion, @ciudad, @estado);";
                     }
                     else
                     {
@@ -185,6 +199,7 @@ SET tipo_documento = @tipo,
     numero_documento = @documento,
     nombre = @nombre,
     telefono = @telefono,
+    correo = @correo,
     direccion = @direccion,
     ciudad = @ciudad,
     estado = @estado
@@ -196,6 +211,9 @@ WHERE id_cliente = @idCliente;";
                     comando.Parameters.AddWithValue("@documento", txtNumeroDocumento.Text.Trim());
                     comando.Parameters.AddWithValue("@nombre", txtNombre.Text.Trim());
                     comando.Parameters.AddWithValue("@telefono", txtTelefono.Text.Trim());
+                    comando.Parameters.AddWithValue(
+                        "@correo",
+                        string.IsNullOrWhiteSpace(correo) ? (object)DBNull.Value : correo);
                     comando.Parameters.AddWithValue("@direccion", txtDireccion.Text.Trim());
                     comando.Parameters.AddWithValue("@ciudad", txtCiudad.Text.Trim());
                     comando.Parameters.AddWithValue("@estado", chkEstado.Checked);

@@ -41,6 +41,7 @@ if (-not $msbuild) {
 }
 
 Write-Host "Usando MSBuild: $msbuild" -ForegroundColor DarkGray
+& (Join-Path $PSScriptRoot "restore-packages.ps1")
 & $msbuild "CIAlmaseg\CIAlmaseg.csproj" /t:Rebuild /p:Configuration=Release /p:Platform=AnyCPU /v:minimal
 if ($LASTEXITCODE -ne 0) {
     throw "La compilación falló."

@@ -82,14 +82,45 @@ namespace CIAlmaseg
 
             opcionInicio = opciones[0];
 
-            AgregarOpcion("\uE7BF", "Ventas", new Func<Form>(delegate { return new FrmVentas(); }), null);
-            AgregarOpcion("\uE719", "Compras", new Func<Form>(delegate { return new FrmCompras(); }), null);
-            AgregarOpcion("\uE7B8", "Productos", new Func<Form>(delegate { return new FrmProductos(); }), null);
-            AgregarOpcion("\uE8EC", "Categorías", new Func<Form>(delegate { return new FrmCategorias(); }), null);
-            AgregarOpcion("\uE77B", "Clientes", new Func<Form>(delegate { return new FrmGestionClientes(); }), null);
-            AgregarOpcion("\uE806", "Proveedores", new Func<Form>(delegate { return new FrmProveedores(); }), null);
-            AgregarOpcion("\uE716", "Empleados", new Func<Form>(delegate { return new FrmEmpleados(); }), null);
-            AgregarOpcion("\uE9D9", "Reportes", new Func<Form>(delegate { return new FrmReportes(); }), null);
+            if (SesionActual.PuedeVer("ventas"))
+            {
+                AgregarOpcion("\uE7BF", "Ventas", new Func<Form>(delegate { return new FrmVentas(); }), null);
+            }
+
+            if (SesionActual.PuedeVer("compras"))
+            {
+                AgregarOpcion("\uE719", "Compras", new Func<Form>(delegate { return new FrmCompras(); }), null);
+            }
+
+            if (SesionActual.PuedeVer("productos"))
+            {
+                AgregarOpcion("\uE7B8", "Productos", new Func<Form>(delegate { return new FrmProductos(); }), null);
+            }
+
+            if (SesionActual.PuedeVer("categorias"))
+            {
+                AgregarOpcion("\uE8EC", "Categorías", new Func<Form>(delegate { return new FrmCategorias(); }), null);
+            }
+
+            if (SesionActual.PuedeVer("clientes"))
+            {
+                AgregarOpcion("\uE77B", "Clientes", new Func<Form>(delegate { return new FrmGestionClientes(); }), null);
+            }
+
+            if (SesionActual.PuedeVer("proveedores"))
+            {
+                AgregarOpcion("\uE806", "Proveedores", new Func<Form>(delegate { return new FrmProveedores(); }), null);
+            }
+
+            if (SesionActual.PuedeVer("empleados"))
+            {
+                AgregarOpcion("\uE716", "Empleados", new Func<Form>(delegate { return new FrmEmpleados(); }), null);
+            }
+
+            if (SesionActual.PuedeVer("reportes"))
+            {
+                AgregarOpcion("\uE9D9", "Reportes", new Func<Form>(delegate { return new FrmReportes(); }), null);
+            }
         }
 
         private void AgregarOpcion(string glifo, string texto, Func<Form> fabrica, EventHandler accion, bool activo = false)
@@ -359,27 +390,72 @@ namespace CIAlmaseg
         {
             TableLayoutPanel tabla = new TableLayoutPanel();
             tabla.Dock = DockStyle.Fill;
-            tabla.ColumnCount = 4;
-            tabla.RowCount = 2;
             tabla.BackColor = Color.Transparent;
             tabla.Margin = Padding.Empty;
 
-            for (int i = 0; i < 4; i++)
+            int columnas = 4;
+
+            for (int i = 0; i < columnas; i++)
             {
                 tabla.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             }
 
-            tabla.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tabla.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            /* Solo se agregan las tarjetas de los módulos que el rol puede ver. */
+            List<Panel> tarjetas = new List<Panel>();
 
-            tabla.Controls.Add(CrearAcceso("Ventas", "Registra salidas y consulta el historial.", "\uE7BF", Tema.Azul, delegate { new FrmVentas().ShowDialog(this); }), 0, 0);
-            tabla.Controls.Add(CrearAcceso("Compras", "Abastece inventario y controla costos.", "\uE719", Tema.Ambar, delegate { new FrmCompras().ShowDialog(this); }), 1, 0);
-            tabla.Controls.Add(CrearAcceso("Productos", "Administra precios, stock y categorías.", "\uE7B8", Tema.Azul, delegate { new FrmProductos().ShowDialog(this); }), 2, 0);
-            tabla.Controls.Add(CrearAcceso("Reportes", "Analiza ventas por período y empleado.", "\uE9D9", Tema.Exito, delegate { new FrmReportes().ShowDialog(this); }), 3, 0);
-            tabla.Controls.Add(CrearAcceso("Clientes", "Gestiona datos de contacto y ubicación.", "\uE77B", Tema.Exito, delegate { new FrmGestionClientes().ShowDialog(this); }), 0, 1);
-            tabla.Controls.Add(CrearAcceso("Proveedores", "Centraliza aliados y condiciones.", "\uE806", Tema.Ambar, delegate { new FrmProveedores().ShowDialog(this); }), 1, 1);
-            tabla.Controls.Add(CrearAcceso("Empleados", "Organiza el equipo y sus cargos.", "\uE716", Tema.Azul, delegate { new FrmEmpleados().ShowDialog(this); }), 2, 1);
-            tabla.Controls.Add(CrearAcceso("Categorías", "Clasifica el catálogo de productos.", "\uE8EC", Tema.Exito, delegate { new FrmCategorias().ShowDialog(this); }), 3, 1);
+            if (SesionActual.PuedeVer("ventas"))
+            {
+                tarjetas.Add(CrearAcceso("Ventas", "Registra salidas y consulta el historial.", "\uE7BF", Tema.Azul, delegate { new FrmVentas().ShowDialog(this); }));
+            }
+
+            if (SesionActual.PuedeVer("compras"))
+            {
+                tarjetas.Add(CrearAcceso("Compras", "Abastece inventario y controla costos.", "\uE719", Tema.Ambar, delegate { new FrmCompras().ShowDialog(this); }));
+            }
+
+            if (SesionActual.PuedeVer("productos"))
+            {
+                tarjetas.Add(CrearAcceso("Productos", "Administra precios, stock y categorías.", "\uE7B8", Tema.Azul, delegate { new FrmProductos().ShowDialog(this); }));
+            }
+
+            if (SesionActual.PuedeVer("reportes"))
+            {
+                tarjetas.Add(CrearAcceso("Reportes", "Analiza ventas por período y empleado.", "\uE9D9", Tema.Exito, delegate { new FrmReportes().ShowDialog(this); }));
+            }
+
+            if (SesionActual.PuedeVer("clientes"))
+            {
+                tarjetas.Add(CrearAcceso("Clientes", "Gestiona datos de contacto y ubicación.", "\uE77B", Tema.Exito, delegate { new FrmGestionClientes().ShowDialog(this); }));
+            }
+
+            if (SesionActual.PuedeVer("proveedores"))
+            {
+                tarjetas.Add(CrearAcceso("Proveedores", "Centraliza aliados y condiciones.", "\uE806", Tema.Ambar, delegate { new FrmProveedores().ShowDialog(this); }));
+            }
+
+            if (SesionActual.PuedeVer("empleados"))
+            {
+                tarjetas.Add(CrearAcceso("Empleados", "Organiza el equipo y sus cargos.", "\uE716", Tema.Azul, delegate { new FrmEmpleados().ShowDialog(this); }));
+            }
+
+            if (SesionActual.PuedeVer("categorias"))
+            {
+                tarjetas.Add(CrearAcceso("Categorías", "Clasifica el catálogo de productos.", "\uE8EC", Tema.Exito, delegate { new FrmCategorias().ShowDialog(this); }));
+            }
+
+            int filas = Math.Max(1, (tarjetas.Count + columnas - 1) / columnas);
+            tabla.ColumnCount = columnas;
+            tabla.RowCount = filas;
+
+            for (int i = 0; i < filas; i++)
+            {
+                tabla.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            }
+
+            for (int i = 0; i < tarjetas.Count; i++)
+            {
+                tabla.Controls.Add(tarjetas[i], i % columnas, i / columnas);
+            }
 
             return tabla;
         }
