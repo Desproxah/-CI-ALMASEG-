@@ -2,6 +2,7 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Text;
 using System.Windows.Forms;
 using CIAlmaseg.Clases;
 
@@ -422,11 +423,6 @@ ORDER BY nombre;";
             txtObservacion.Clear();
             dtpFecha.Value = DateTime.Today;
 
-            if (cmbEstado.Items.Count > 1)
-            {
-                cmbEstado.SelectedIndex = 1;
-            }
-
             dgvDetalleVenta.ClearSelection();
         }
 
@@ -454,9 +450,8 @@ ORDER BY nombre;";
                 return;
             }
 
-            string estado = string.IsNullOrWhiteSpace(cmbEstado.Text)
-                ? "COMPLETADA"
-                : cmbEstado.Text;
+            /* Toda venta nueva se registra como COMPLETADA. */
+            const string estado = "COMPLETADA";
 
             try
             {
@@ -482,29 +477,26 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);", conexion, transaccion);
 
                     idVenta = Convert.ToInt32(comandoVenta.ExecuteScalar());
 
-                    /* Una venta cancelada no mueve inventario: se registra sin
-                       detalle para no descontar stock. */
-                    if (estado != "CANCELADA")
+                    /* Se registra el detalle de la venta, lo que descuenta
+                       el stock mediante el trigger tr_stock_detalle_venta. */
+                    foreach (DataRow fila in detalle.Rows)
                     {
-                        foreach (DataRow fila in detalle.Rows)
-                        {
-                            SqlCommand comandoDetalle = new SqlCommand(@"
+                        SqlCommand comandoDetalle = new SqlCommand(@"
 INSERT INTO tbl.detalle_venta (id_venta, id_producto, cantidad, precio_unitario)
 VALUES (@venta, @producto, @cantidad, @precio);", conexion, transaccion);
 
-                            comandoDetalle.Parameters.AddWithValue("@venta", idVenta);
-                            comandoDetalle.Parameters.AddWithValue(
-                                "@producto",
-                                Convert.ToInt32(fila["id_producto"]));
-                            comandoDetalle.Parameters.AddWithValue(
-                                "@cantidad",
-                                Convert.ToInt32(fila["Cantidad"]));
-                            comandoDetalle.Parameters.AddWithValue(
-                                "@precio",
-                                Convert.ToDecimal(fila["Precio unitario"]));
+                        comandoDetalle.Parameters.AddWithValue("@venta", idVenta);
+                        comandoDetalle.Parameters.AddWithValue(
+                            "@producto",
+                            Convert.ToInt32(fila["id_producto"]));
+                        comandoDetalle.Parameters.AddWithValue(
+                            "@cantidad",
+                            Convert.ToInt32(fila["Cantidad"]));
+                        comandoDetalle.Parameters.AddWithValue(
+                            "@precio",
+                            Convert.ToDecimal(fila["Precio unitario"]));
 
-                            comandoDetalle.ExecuteNonQuery();
-                        }
+                        comandoDetalle.ExecuteNonQuery();
                     }
 
                     transaccion.Commit();
@@ -517,31 +509,23 @@ VALUES (@venta, @producto, @cantidad, @precio);", conexion, transaccion);
                     total += Convert.ToDecimal(fila["Subtotal"]);
                 }
 
-                string mensaje = "Venta #" + idVenta + " registrada correctamente.\n" +
-                    (estado == "CANCELADA"
-                        ? "Estado: CANCELADA (sin movimiento de inventario)."
-                        : "Total: " + Tema.FormatearMoneda(total));
+                /* El informe al administrador y la factura al cliente se
+                   envían solos, sin pedir confirmación. */
+                string avisoCorreos = EnviarCorreosDeLaVenta(idVenta);
 
-                /* Ofrece generar la factura en PDF y enviarla por correo
-                   al cliente y al administrador. */
-                if (estado != "CANCELADA")
-                {
-                    DialogResult respuesta = MessageBox.Show(
-                        mensaje + "\n\n¿Deseas generar la factura en PDF y enviarla por correo?",
-                        "CI Almaseg",
-                        MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Question);
+                string mensaje = "✅ Venta registrada correctamente.\nTotal: " +
+                    Tema.FormatearMoneda(total);
 
-                    if (respuesta == DialogResult.Yes)
-                    {
-                        GenerarYEnviarFactura(idVenta);
-                    }
-                }
-                else
+                if (!string.IsNullOrWhiteSpace(avisoCorreos))
                 {
-                    MessageBox.Show(mensaje, "CI Almaseg",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    mensaje += "\n\n" + avisoCorreos;
                 }
+
+                MessageBox.Show(
+                    mensaje,
+                    "CI Almaseg",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
 
                 LimpiarVenta();
                 CargarHistorial();
@@ -717,13 +701,105 @@ ORDER BY p.nombre;";
                 return;
             }
 
-            GenerarYEnviarFactura(idVenta);
+            /* Reenvía el informe de la venta al administrador y la
+               factura en PDF al cliente. */
+            MessageBox.Show(
+                EnviarInformeAlAdmin(idVenta) + "\n\n" + EnviarFacturaAlCliente(idVenta),
+                "CI Almaseg",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
         }
 
-        /* Genera el PDF de la venta y lo envía por correo al cliente y
-           al administrador. Si el SMTP no está configurado, deja el PDF
-           guardado y avisa qué falta. */
-        private void GenerarYEnviarFactura(int idVenta)
+        /* Envía automáticamente el informe de la venta al administrador
+           y la factura al cliente, sin pedir confirmación. Devuelve un
+           texto vacío si todo salió bien o la descripción del problema
+           si algo falla. */
+        private string EnviarCorreosDeLaVenta(int idVenta)
+        {
+            if (!CorreoService.EstaConfigurado)
+            {
+                try
+                {
+                    string ruta = FacturaPdf.Generar(idVenta);
+                    return "La factura quedó en:\n" + ruta + "\n\n" +
+                        CorreoService.MensajeSinConfigurar;
+                }
+                catch (Exception error)
+                {
+                    return "No fue posible generar la factura en PDF:\n" + error.Message;
+                }
+            }
+
+            try
+            {
+                string rutaFactura = FacturaPdf.Generar(idVenta);
+                string avisos = string.Empty;
+
+                try
+                {
+                    CorreoService.Enviar(
+                        "Reporte de venta #" + idVenta.ToString("D5") + " · CI Almaseg",
+                        CuerpoInformeHtml(idVenta),
+                        rutaFactura,
+                        CorreoService.CorreoAdmin);
+                }
+                catch (Exception error)
+                {
+                    avisos += "Informe al administrador:\n" + error.Message + "\n\n";
+                }
+
+                string correoCliente = FacturaPdf.CorreoDelCliente(idVenta);
+
+                if (!string.IsNullOrWhiteSpace(correoCliente))
+                {
+                    try
+                    {
+                        CorreoService.Enviar(
+                            "Factura de venta #" + idVenta.ToString("D5") + " · CI Almaseg",
+                            CuerpoFacturaHtml(idVenta),
+                            rutaFactura,
+                            correoCliente);
+                    }
+                    catch (Exception error)
+                    {
+                        avisos += "Factura al cliente:\n" + error.Message + "\n\n";
+                    }
+                }
+
+                return avisos;
+            }
+            catch (Exception error)
+            {
+                return "No fue posible generar la factura:\n" + error.Message;
+            }
+        }
+
+        /* Informe de la venta para el administrador: resumen de la
+           operación (fecha, cliente, productos y total) con la factura
+           PDF adjunta. Devuelve un texto con el resultado. */
+        private string EnviarInformeAlAdmin(int idVenta)
+        {
+            try
+            {
+                string ruta = FacturaPdf.Generar(idVenta);
+
+                CorreoService.Enviar(
+                    "Reporte de venta #" + idVenta.ToString("D5") + " · CI Almaseg",
+                    CuerpoInformeHtml(idVenta),
+                    ruta,
+                    CorreoService.CorreoAdmin);
+
+                return "Informe enviado al administrador (" + CorreoService.CorreoAdmin + ").";
+            }
+            catch (Exception error)
+            {
+                return "No fue posible enviar el informe al administrador:\n" + error.Message;
+            }
+        }
+
+        /* Factura en PDF para el cliente de la venta. Devuelve un texto
+           con el resultado (éxito o error) para mostrarlo en un mensaje. */
+        private string EnviarFacturaAlCliente(int idVenta)
         {
             try
             {
@@ -731,45 +807,105 @@ ORDER BY p.nombre;";
 
                 if (!CorreoService.EstaConfigurado)
                 {
-                    MessageBox.Show(
-                        "Factura generada en:\n" + ruta + "\n\n" +
-                        CorreoService.MensajeSinConfigurar,
-                        "CI Almaseg",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    return;
+                    return "Factura generada en:\n" + ruta + "\n\n" +
+                        CorreoService.MensajeSinConfigurar;
                 }
 
                 string correoCliente = FacturaPdf.CorreoDelCliente(idVenta);
+
+                if (string.IsNullOrWhiteSpace(correoCliente))
+                {
+                    return "Factura generada en:\n" + ruta + "\n\n" +
+                        "El cliente no tiene correo registrado; no se pudo enviar la factura.";
+                }
 
                 CorreoService.Enviar(
                     "Factura de venta #" + idVenta.ToString("D5") + " · CI Almaseg",
                     CuerpoFacturaHtml(idVenta),
                     ruta,
-                    correoCliente,
-                    CorreoService.CorreoAdmin);
+                    correoCliente);
 
-                MessageBox.Show(
-                    "Factura generada y enviada por correo al cliente" +
-                    (string.IsNullOrWhiteSpace(correoCliente) ? " (sin correo registrado)" : "") +
-                    " y al administrador.\n\nArchivo: " + ruta,
-                    "CI Almaseg",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-            }
-            catch (InvalidOperationException error)
-            {
-                MessageBox.Show(error.Message, "CI Almaseg",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return "Factura enviada por correo al cliente:\n" + correoCliente +
+                    "\n\nArchivo: " + ruta;
             }
             catch (Exception error)
             {
-                MessageBox.Show(
-                    "No fue posible generar o enviar la factura:\n\n" + error.Message,
-                    "Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                return "No fue posible generar o enviar la factura:\n\n" + error.Message;
             }
+        }
+
+        /* Cuerpo del informe de venta que recibe el administrador:
+           resumen de la operación y detalle de los productos. */
+        private static string CuerpoInformeHtml(int idVenta)
+        {
+            DataTable cabecera = FacturaPdf.ConsultarCabecera(idVenta);
+            DataTable productosVendidos = FacturaPdf.ConsultarDetalle(idVenta);
+
+            if (cabecera.Rows.Count == 0)
+            {
+                throw new InvalidOperationException("No existe la venta #" + idVenta + ".");
+            }
+
+            DataRow venta = cabecera.Rows[0];
+
+            StringBuilder html = new StringBuilder();
+            html.Append("<div style=\"font-family:Segoe UI,Arial,sans-serif;color:#0F172A;\">");
+            html.Append("<div style=\"background:#0E2A47;color:#FFFFFF;padding:16px;\">");
+            html.Append("<span style=\"font-size:20px;font-weight:bold;\">CI ALMASEG</span><br/>");
+            html.Append("<span style=\"color:#F59E0B;font-size:12px;\">FERRETERÍA &amp; SUMINISTROS</span>");
+            html.Append("</div>");
+            html.Append("<h2 style=\"margin:20px 0 4px;\">Reporte de venta #" +
+                idVenta.ToString("D5") + "</h2>");
+            html.Append("<p style=\"color:#475569;font-size:13px;margin:0;\">" +
+                "Fecha: " + Convert.ToDateTime(venta["fecha"]).ToString("dd/MM/yyyy HH:mm") + "<br/>" +
+                "Cliente: " + System.Net.WebUtility.HtmlEncode(Texto(venta["cliente"])) + "<br/>" +
+                "Atendió: " + System.Net.WebUtility.HtmlEncode(Texto(venta["empleado"])) + "<br/>" +
+                "Estado: " + System.Net.WebUtility.HtmlEncode(Texto(venta["estado"])) +
+                "</p>");
+
+            html.Append("<table style=\"border-collapse:collapse;width:100%;margin-top:16px;font-size:13px;\">");
+            html.Append("<tr style=\"background:#0E2A47;color:#FFFFFF;\">" +
+                "<th style=\"padding:8px;text-align:left;\">Código</th>" +
+                "<th style=\"padding:8px;text-align:left;\">Producto</th>" +
+                "<th style=\"padding:8px;text-align:right;\">Cant.</th>" +
+                "<th style=\"padding:8px;text-align:right;\">Precio</th>" +
+                "<th style=\"padding:8px;text-align:right;\">Subtotal</th>" +
+                "</tr>");
+
+            int indice = 0;
+
+            foreach (DataRow fila in productosVendidos.Rows)
+            {
+                string fondo = indice++ % 2 == 0 ? "#FFFFFF" : "#F1F5F9";
+
+                html.Append("<tr style=\"background:" + fondo + ";\">" +
+                    "<td style=\"padding:8px;\">" + System.Net.WebUtility.HtmlEncode(Texto(fila["codigo"])) + "</td>" +
+                    "<td style=\"padding:8px;\">" + System.Net.WebUtility.HtmlEncode(Texto(fila["nombre"])) + "</td>" +
+                    "<td style=\"padding:8px;text-align:right;\">" + Convert.ToDecimal(fila["cantidad"]) + "</td>" +
+                    "<td style=\"padding:8px;text-align:right;\">" + Tema.FormatearMoneda(Convert.ToDecimal(fila["precio_unitario"])) + "</td>" +
+                    "<td style=\"padding:8px;text-align:right;\">" + Tema.FormatearMoneda(Convert.ToDecimal(fila["subtotal"])) + "</td>" +
+                    "</tr>");
+            }
+
+            html.Append("<tr style=\"background:#E2E8F0;\">" +
+                "<td colspan=\"4\" style=\"padding:10px;text-align:right;font-weight:bold;\">TOTAL</td>" +
+                "<td style=\"padding:10px;text-align:right;font-weight:bold;\">" +
+                Tema.FormatearMoneda(Convert.ToDecimal(venta["total"])) + "</td>" +
+                "</tr>");
+            html.Append("</table>");
+
+            html.Append("<p style=\"font-size:12px;color:#64748B;margin-top:16px;\">" +
+                "Informe automático generado por CI Almaseg con la factura en PDF adjunta. " +
+                "Responder a este correo no es monitoreado.</p>");
+            html.Append("</div>");
+
+            return html.ToString();
+        }
+
+        /* Texto de una columna que puede ser nula. */
+        private static string Texto(object valor)
+        {
+            return valor == null || valor == DBNull.Value ? string.Empty : valor.ToString();
         }
 
         private static string CuerpoFacturaHtml(int idVenta)

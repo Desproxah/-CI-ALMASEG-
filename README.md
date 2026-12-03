@@ -7,12 +7,14 @@ ventas y reportes, además del catálogo de productos.
 
 **Novedades:**
 
-- **Facturación en PDF**: al confirmar una venta se genera la factura (QuestPDF) y
-  puede enviarse por correo al cliente y al administrador.
+- **Facturación en PDF y correos automáticos**: al confirmar la venta se genera la
+  factura (QuestPDF) y, sin pedir confirmación, se envía el informe de la venta al
+  administrador (resumen + factura adjunta) y la factura al cliente.
 - **Informes de ventas en PDF**: desde Reportes se exporta o envía por correo el
   informe del período consultado, con las gráficas incluidas.
 - **Rol VENDEDOR**: acceso restringido a Inicio, Ventas, Clientes, Productos,
-  Categorías y Reportes (sin Compras, Proveedores ni Empleados).
+  Categorías y Reportes (sin Compras, Proveedores ni Empleados, y con informes
+  solo de ventas).
 
 La base de datos corre en **SQL Server LocalDB**, un motor de SQL Server que se
 ejecuta bajo demanda en el equipo. No requiere Docker, no instala un servicio de
@@ -75,8 +77,9 @@ Para preparar la base de datos sin abrir la aplicación:
 | inventario@cialmaseg.com | Inventario123* | ENCARGADO_INVENTARIO |
 
 Solo los roles **ADMINISTRADOR** y **VENDEDOR** entran al panel administrativo; el
-vendedor ve únicamente Inicio, Ventas, Clientes, Productos, Categorías y Reportes.
-El catálogo se puede abrir desde la pantalla de acceso sin iniciar sesión.
+vendedor ve únicamente Inicio, Ventas, Clientes, Productos, Categorías y Reportes
+(y en Reportes solo el informe de ventas). El catálogo se puede abrir desde la
+pantalla de acceso sin iniciar sesión.
 
 ## Facturación e informes en PDF
 
@@ -89,15 +92,22 @@ incluida en `packages\`). Los archivos quedan en:
 | Informes de ventas | `%LOCALAPPDATA%\CIAlmaseg\informes\informe-ventas_2026-01-01_2026-12-31.pdf` |
 | Informes de compras | `%LOCALAPPDATA%\CIAlmaseg\informes\informe-compras_2026-01-01_2026-12-31.pdf` |
 
-- **Ventas**: al confirmar una venta, la aplicación ofrece generar la factura y
-  enviarla por correo. También hay botones *Factura PDF* y *Enviar por correo* en
-  la pestaña **Historial de ventas**. La factura se envía **al cliente y al
-  administrador** en el mismo envío, para que quede registro de qué se vendió y
-  por cuánto.
-- **Reportes**: selector **Ventas / Compras** en la pantalla de Reportes. Los
-  botones *Exportar informe PDF* y *Enviar informe por correo* generan el informe
-  del período filtrado (incluye las gráficas de pantalla). El informe de ventas
-  trae el detalle por vendedor; el de compras, el detalle por proveedor.
+- **Ventas**: al confirmar una venta, la aplicación genera la factura y envía los
+  correos **automáticamente, sin pedir confirmación**:
+  - **Al administrador**: *Reporte de venta* con el resumen (fecha, cliente,
+    productos y total) y la factura PDF adjunta.
+  - **Al cliente**: la *Factura de venta* con el PDF adjunto (si tiene correo
+    registrado en su ficha).
+
+  Solo se muestra un mensaje de éxito con el total de la venta; si algún envío
+  falla, el mismo mensaje añade el aviso. También hay botones *Factura PDF* y
+  *Enviar por correo* en la pestaña **Historial de ventas** para regenerar o
+  reenviar.
+- **Reportes**: selector **Ventas / Compras** en la pantalla de Reportes (el rol
+  VENDEDOR solo ve **Ventas**). Los botones *Exportar informe PDF* y *Enviar
+  informe por correo* generan el informe del período filtrado (incluye las
+  gráficas de pantalla). El informe de ventas trae el detalle por vendedor; el de
+  compras, el detalle por proveedor.
 
 Si el correo no está configurado, el PDF **se genera igualmente** y la aplicación
 avisa de que falta configurar el SMTP.
@@ -220,9 +230,10 @@ Revisa el archivo de log en `%LOCALAPPDATA%\CIAlmaseg\logs`.
 - Funcional: inicio de sesión por roles (administrador y vendedor), panel
   administrativo, categorías, productos, proveedores, clientes, compras, ventas,
   reportes y catálogo.
-- Facturas de venta en PDF con envío por correo al cliente y al administrador.
-- Informes de ventas en PDF con envío por correo al administrador.
-- Rol VENDEDOR con módulos restringidos.
+- Facturas de venta en PDF; envío automático del informe de la venta al
+  administrador y de la factura al cliente.
+- Informes de ventas y compras en PDF con envío por correo al administrador.
+- Rol VENDEDOR con módulos restringidos e informes solo de ventas.
 
 ## Notas
 

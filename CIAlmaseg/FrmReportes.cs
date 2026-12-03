@@ -38,6 +38,14 @@ namespace CIAlmaseg
             dtpFechaFin.Value = DateTime.Today;
 
             CargarEmpleados();
+
+            /* El vendedor solo consulta informes de ventas; el
+               selector de Compras es exclusivo del administrador. */
+            if (SesionActual.EsVendedor && cmbTipoInforme.Items.Count > 1)
+            {
+                cmbTipoInforme.Items.RemoveAt(1);
+            }
+
             cmbTipoInforme.SelectedIndex = 0;
             AplicarEtiquetas();
             Consultar();

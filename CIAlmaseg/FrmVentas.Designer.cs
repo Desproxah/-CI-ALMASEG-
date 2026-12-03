@@ -37,8 +37,6 @@
             this.pnlVenta = new System.Windows.Forms.Panel();
             this.txtObservacion = new System.Windows.Forms.TextBox();
             this.lblObservacion = new System.Windows.Forms.Label();
-            this.cmbEstado = new System.Windows.Forms.ComboBox();
-            this.lblEstado = new System.Windows.Forms.Label();
             this.dtpFecha = new System.Windows.Forms.DateTimePicker();
             this.lblFecha = new System.Windows.Forms.Label();
             this.cmbCliente = new System.Windows.Forms.ComboBox();
@@ -160,8 +158,6 @@
             this.pnlVenta.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.pnlVenta.Controls.Add(this.txtObservacion);
             this.pnlVenta.Controls.Add(this.lblObservacion);
-            this.pnlVenta.Controls.Add(this.cmbEstado);
-            this.pnlVenta.Controls.Add(this.lblEstado);
             this.pnlVenta.Controls.Add(this.dtpFecha);
             this.pnlVenta.Controls.Add(this.lblFecha);
             this.pnlVenta.Controls.Add(this.cmbCliente);
@@ -205,28 +201,6 @@
             this.dtpFecha.Name = "dtpFecha";
             this.dtpFecha.Size = new System.Drawing.Size(230, 21);
             this.dtpFecha.TabIndex = 3;
-            // 
-            // lblEstado
-            // 
-            this.lblEstado.AutoSize = true;
-            this.lblEstado.Location = new System.Drawing.Point(865, 20);
-            this.lblEstado.Name = "lblEstado";
-            this.lblEstado.Size = new System.Drawing.Size(45, 15);
-            this.lblEstado.TabIndex = 4;
-            this.lblEstado.Text = "Estado";
-            // 
-            // cmbEstado
-            // 
-            this.cmbEstado.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbEstado.FormattingEnabled = true;
-            this.cmbEstado.Items.AddRange(new object[] {
-            "REGISTRADA",
-            "COMPLETADA",
-            "CANCELADA"});
-            this.cmbEstado.Location = new System.Drawing.Point(865, 45);
-            this.cmbEstado.Name = "cmbEstado";
-            this.cmbEstado.Size = new System.Drawing.Size(260, 23);
-            this.cmbEstado.TabIndex = 5;
             // 
             // lblObservacion
             // 
@@ -549,8 +523,6 @@
         private System.Windows.Forms.Panel pnlVenta;
         private System.Windows.Forms.TextBox txtObservacion;
         private System.Windows.Forms.Label lblObservacion;
-        private System.Windows.Forms.ComboBox cmbEstado;
-        private System.Windows.Forms.Label lblEstado;
         private System.Windows.Forms.DateTimePicker dtpFecha;
         private System.Windows.Forms.Label lblFecha;
         private System.Windows.Forms.ComboBox cmbCliente;

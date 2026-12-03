@@ -10,7 +10,6 @@ namespace CIAlmaseg
 {
     public partial class FrmLogin : Form
     {
-        private bool modoCliente;
         private bool navegando;
 
         public FrmLogin()
@@ -22,7 +21,6 @@ namespace CIAlmaseg
         {
             Tema.AplicarFormulario(this);
             Tema.Tarjeta(pnlTarjeta);
-            Tema.Redondear(pnlRoles, 12);
             Tema.Redondear(pnlMonograma, 10);
 
             Tema.EstilizarEntrada(txtCorreo);
@@ -31,7 +29,7 @@ namespace CIAlmaseg
             Tema.Placeholder(txtClave, "Escribe tu contraseña");
 
             Tema.EstilizarBoton(btnIngresar, TipoBoton.Primario);
-            Tema.EstilizarBoton(btnVerCatalogo, TipoBoton.Primario);
+            Tema.EstilizarBoton(btnVerCatalogo, TipoBoton.Ambar);
             Tema.EstilizarBoton(btnVerClave, TipoBoton.Fantasma);
             btnVerClave.Left = 324;
             btnVerClave.Width = 56;
@@ -40,8 +38,6 @@ namespace CIAlmaseg
 
             Tema.Titulo(lblBienvenida);
             Tema.Subtitulo(lblAccesoDescripcion);
-            Tema.TituloSeccion(lblClienteTitulo);
-            Tema.Subtitulo(lblClienteDescripcion);
             Tema.Subtitulo(lblPie);
             lblPie.ForeColor = Color.FromArgb(148, 163, 184);
 
@@ -59,11 +55,12 @@ namespace CIAlmaseg
             Tema.Icono(lblIconoVentas, "\uE7BF", 14F, Tema.Ambar);
             Tema.Icono(lblIconoReportes, "\uE9D9", 14F, Tema.Ambar);
 
-            ActualizarModo(false);
+            Tema.Redondear(btnVerCatalogo, 8);
+            lblBarraTitulo.ForeColor = Color.FromArgb(203, 213, 225);
+
             CentrarTarjeta();
             txtCorreo.Focus();
         }
-
         private void FrmLogin_FormClosed(object sender, FormClosedEventArgs e)
         {
             if (!navegando)
@@ -79,8 +76,10 @@ namespace CIAlmaseg
 
         private void CentrarTarjeta()
         {
+            // La tarjeta se centra debajo de la barra superior (56 px).
+            int areaUtil = Math.Max(0, pnlAcceso.ClientSize.Height - pnlBarra.Height);
             int x = Math.Max(20, (pnlAcceso.ClientSize.Width - pnlTarjeta.Width) / 2);
-            int y = Math.Max(20, (pnlAcceso.ClientSize.Height - pnlTarjeta.Height) / 2);
+            int y = pnlBarra.Height + Math.Max(16, (areaUtil - pnlTarjeta.Height) / 2);
             pnlTarjeta.Location = new Point(x, y);
         }
 
@@ -118,37 +117,6 @@ namespace CIAlmaseg
             }
         }
 
-        private void btnRolAdministrador_Click(object sender, EventArgs e)
-        {
-            ActualizarModo(false);
-            txtCorreo.Focus();
-        }
-
-        private void btnRolCliente_Click(object sender, EventArgs e)
-        {
-            ActualizarModo(true);
-        }
-
-        private void ActualizarModo(bool cliente)
-        {
-            modoCliente = cliente;
-
-            pnlCredenciales.Visible = !cliente;
-            pnlCliente.Visible = cliente;
-
-            btnRolAdministrador.BackColor = cliente ? Color.Transparent : Tema.MarinoFondo;
-            btnRolAdministrador.ForeColor = cliente ? Tema.TextoSuave : Tema.Marino;
-            btnRolAdministrador.Font = Tema.Fuente(9F, cliente ? FontStyle.Regular : FontStyle.Bold);
-
-            btnRolCliente.BackColor = cliente ? Tema.MarinoFondo : Color.Transparent;
-            btnRolCliente.ForeColor = cliente ? Tema.Marino : Tema.TextoSuave;
-            btnRolCliente.Font = Tema.Fuente(9F, cliente ? FontStyle.Bold : FontStyle.Regular);
-
-            Tema.Redondear(btnRolAdministrador, 8);
-            Tema.Redondear(btnRolCliente, 8);
-            LimpiarError(null, null);
-        }
-
         private void btnVerClave_Click(object sender, EventArgs e)
         {
             bool visible = !txtClave.UseSystemPasswordChar;
@@ -170,12 +138,6 @@ namespace CIAlmaseg
 
         private void btnIngresar_Click(object sender, EventArgs e)
         {
-            if (modoCliente)
-            {
-                AbrirCatalogo();
-                return;
-            }
-
             string correo = txtCorreo.Text.Trim();
             string clave = txtClave.Text;
 

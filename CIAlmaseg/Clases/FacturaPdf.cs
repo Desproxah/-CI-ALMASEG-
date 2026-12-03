@@ -277,7 +277,7 @@ WHERE v.id_venta = @venta;";
             }
         }
 
-        private static DataTable ConsultarCabecera(int idVenta)
+        public static DataTable ConsultarCabecera(int idVenta)
         {
             const string consulta = @"
 SELECT v.fecha,
@@ -306,7 +306,7 @@ WHERE v.id_venta = @venta;";
             }
         }
 
-        private static DataTable ConsultarDetalle(int idVenta)
+        public static DataTable ConsultarDetalle(int idVenta)
         {
             const string consulta = @"
 SELECT p.codigo,

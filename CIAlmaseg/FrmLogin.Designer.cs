@@ -18,12 +18,12 @@
         private void InitializeComponent()
         {
             this.pnlAcceso = new System.Windows.Forms.Panel();
+            this.pnlBarra = new System.Windows.Forms.Panel();
+            this.lblBarraTitulo = new System.Windows.Forms.Label();
+            this.btnVerCatalogo = new System.Windows.Forms.Button();
             this.pnlTarjeta = new System.Windows.Forms.Panel();
             this.lblBienvenida = new System.Windows.Forms.Label();
             this.lblAccesoDescripcion = new System.Windows.Forms.Label();
-            this.pnlRoles = new System.Windows.Forms.Panel();
-            this.btnRolAdministrador = new System.Windows.Forms.Button();
-            this.btnRolCliente = new System.Windows.Forms.Button();
             this.pnlCredenciales = new System.Windows.Forms.Panel();
             this.lblCorreo = new System.Windows.Forms.Label();
             this.txtCorreo = new System.Windows.Forms.TextBox();
@@ -32,10 +32,6 @@
             this.btnVerClave = new System.Windows.Forms.Button();
             this.lblError = new System.Windows.Forms.Label();
             this.btnIngresar = new System.Windows.Forms.Button();
-            this.pnlCliente = new System.Windows.Forms.Panel();
-            this.lblClienteTitulo = new System.Windows.Forms.Label();
-            this.lblClienteDescripcion = new System.Windows.Forms.Label();
-            this.btnVerCatalogo = new System.Windows.Forms.Button();
             this.lblPie = new System.Windows.Forms.Label();
             this.pnlMarca = new System.Windows.Forms.Panel();
             this.pnlMonograma = new System.Windows.Forms.Panel();
@@ -52,10 +48,9 @@
             this.lblTextoReportes = new System.Windows.Forms.Label();
             this.lblMarcaPie = new System.Windows.Forms.Label();
             this.pnlAcceso.SuspendLayout();
+            this.pnlBarra.SuspendLayout();
             this.pnlTarjeta.SuspendLayout();
-            this.pnlRoles.SuspendLayout();
             this.pnlCredenciales.SuspendLayout();
-            this.pnlCliente.SuspendLayout();
             this.pnlMarca.SuspendLayout();
             this.pnlMonograma.SuspendLayout();
             this.SuspendLayout();
@@ -64,6 +59,7 @@
             // 
             this.pnlAcceso.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(6)))), ((int)(((byte)(23)))));
             this.pnlAcceso.Controls.Add(this.pnlTarjeta);
+            this.pnlAcceso.Controls.Add(this.pnlBarra);
             this.pnlAcceso.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlAcceso.Location = new System.Drawing.Point(440, 0);
             this.pnlAcceso.Name = "pnlAcceso";
@@ -71,18 +67,53 @@
             this.pnlAcceso.TabIndex = 1;
             this.pnlAcceso.Resize += new System.EventHandler(this.pnlAcceso_Resize);
             // 
+            // pnlBarra
+            // 
+            this.pnlBarra.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.pnlBarra.Controls.Add(this.lblBarraTitulo);
+            this.pnlBarra.Controls.Add(this.btnVerCatalogo);
+            this.pnlBarra.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlBarra.Location = new System.Drawing.Point(0, 0);
+            this.pnlBarra.Name = "pnlBarra";
+            this.pnlBarra.Size = new System.Drawing.Size(640, 56);
+            this.pnlBarra.TabIndex = 2;
+            // 
+            // lblBarraTitulo
+            // 
+            this.lblBarraTitulo.AutoSize = true;
+            this.lblBarraTitulo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblBarraTitulo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.lblBarraTitulo.Location = new System.Drawing.Point(24, 18);
+            this.lblBarraTitulo.Name = "lblBarraTitulo";
+            this.lblBarraTitulo.Size = new System.Drawing.Size(105, 19);
+            this.lblBarraTitulo.TabIndex = 0;
+            this.lblBarraTitulo.Text = "Iniciar sesión";
+            // 
+            // btnVerCatalogo
+            // 
+            this.btnVerCatalogo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnVerCatalogo.FlatAppearance.BorderSize = 0;
+            this.btnVerCatalogo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVerCatalogo.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnVerCatalogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(26)))), ((int)(((byte)(3)))));
+            this.btnVerCatalogo.Location = new System.Drawing.Point(380, 9);
+            this.btnVerCatalogo.Name = "btnVerCatalogo";
+            this.btnVerCatalogo.Size = new System.Drawing.Size(240, 38);
+            this.btnVerCatalogo.TabIndex = 1;
+            this.btnVerCatalogo.Text = "Ver catálogo de productos  →";
+            this.btnVerCatalogo.UseVisualStyleBackColor = false;
+            this.btnVerCatalogo.Click += new System.EventHandler(this.btnVerCatalogo_Click);
+            // 
             // pnlTarjeta
             // 
             this.pnlTarjeta.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.pnlTarjeta.Controls.Add(this.lblBienvenida);
             this.pnlTarjeta.Controls.Add(this.lblAccesoDescripcion);
-            this.pnlTarjeta.Controls.Add(this.pnlRoles);
             this.pnlTarjeta.Controls.Add(this.pnlCredenciales);
-            this.pnlTarjeta.Controls.Add(this.pnlCliente);
             this.pnlTarjeta.Controls.Add(this.lblPie);
             this.pnlTarjeta.Location = new System.Drawing.Point(90, 60);
             this.pnlTarjeta.Name = "pnlTarjeta";
-            this.pnlTarjeta.Size = new System.Drawing.Size(460, 560);
+            this.pnlTarjeta.Size = new System.Drawing.Size(460, 470);
             this.pnlTarjeta.TabIndex = 0;
             // 
             // lblBienvenida
@@ -105,43 +136,7 @@
             this.lblAccesoDescripcion.Name = "lblAccesoDescripcion";
             this.lblAccesoDescripcion.Size = new System.Drawing.Size(300, 17);
             this.lblAccesoDescripcion.TabIndex = 1;
-            this.lblAccesoDescripcion.Text = "Selecciona cómo quieres ingresar al sistema.";
-            // 
-            // pnlRoles
-            // 
-            this.pnlRoles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.pnlRoles.Controls.Add(this.btnRolAdministrador);
-            this.pnlRoles.Controls.Add(this.btnRolCliente);
-            this.pnlRoles.Location = new System.Drawing.Point(40, 120);
-            this.pnlRoles.Name = "pnlRoles";
-            this.pnlRoles.Size = new System.Drawing.Size(380, 50);
-            this.pnlRoles.TabIndex = 2;
-            // 
-            // btnRolAdministrador
-            // 
-            this.btnRolAdministrador.FlatAppearance.BorderSize = 0;
-            this.btnRolAdministrador.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRolAdministrador.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btnRolAdministrador.Location = new System.Drawing.Point(4, 4);
-            this.btnRolAdministrador.Name = "btnRolAdministrador";
-            this.btnRolAdministrador.Size = new System.Drawing.Size(184, 42);
-            this.btnRolAdministrador.TabIndex = 0;
-            this.btnRolAdministrador.Text = "Administrador";
-            this.btnRolAdministrador.UseVisualStyleBackColor = false;
-            this.btnRolAdministrador.Click += new System.EventHandler(this.btnRolAdministrador_Click);
-            // 
-            // btnRolCliente
-            // 
-            this.btnRolCliente.FlatAppearance.BorderSize = 0;
-            this.btnRolCliente.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRolCliente.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.btnRolCliente.Location = new System.Drawing.Point(192, 4);
-            this.btnRolCliente.Name = "btnRolCliente";
-            this.btnRolCliente.Size = new System.Drawing.Size(184, 42);
-            this.btnRolCliente.TabIndex = 1;
-            this.btnRolCliente.Text = "Catálogo";
-            this.btnRolCliente.UseVisualStyleBackColor = false;
-            this.btnRolCliente.Click += new System.EventHandler(this.btnRolCliente_Click);
+            this.lblAccesoDescripcion.Text = "Ingresa con tu correo y contraseña.";
             // 
             // pnlCredenciales
             // 
@@ -152,7 +147,7 @@
             this.pnlCredenciales.Controls.Add(this.btnVerClave);
             this.pnlCredenciales.Controls.Add(this.lblError);
             this.pnlCredenciales.Controls.Add(this.btnIngresar);
-            this.pnlCredenciales.Location = new System.Drawing.Point(40, 196);
+            this.pnlCredenciales.Location = new System.Drawing.Point(40, 130);
             this.pnlCredenciales.Name = "pnlCredenciales";
             this.pnlCredenciales.Size = new System.Drawing.Size(380, 286);
             this.pnlCredenciales.TabIndex = 3;
@@ -240,57 +235,11 @@
             this.btnIngresar.UseVisualStyleBackColor = false;
             this.btnIngresar.Click += new System.EventHandler(this.btnIngresar_Click);
             // 
-            // pnlCliente
-            // 
-            this.pnlCliente.Controls.Add(this.lblClienteTitulo);
-            this.pnlCliente.Controls.Add(this.lblClienteDescripcion);
-            this.pnlCliente.Controls.Add(this.btnVerCatalogo);
-            this.pnlCliente.Location = new System.Drawing.Point(40, 196);
-            this.pnlCliente.Name = "pnlCliente";
-            this.pnlCliente.Size = new System.Drawing.Size(380, 286);
-            this.pnlCliente.TabIndex = 4;
-            this.pnlCliente.Visible = false;
-            // 
-            // lblClienteTitulo
-            // 
-            this.lblClienteTitulo.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblClienteTitulo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.lblClienteTitulo.Location = new System.Drawing.Point(0, 22);
-            this.lblClienteTitulo.Name = "lblClienteTitulo";
-            this.lblClienteTitulo.Size = new System.Drawing.Size(380, 36);
-            this.lblClienteTitulo.TabIndex = 0;
-            this.lblClienteTitulo.Text = "Explora nuestro catálogo";
-            // 
-            // lblClienteDescripcion
-            // 
-            this.lblClienteDescripcion.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblClienteDescripcion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
-            this.lblClienteDescripcion.Location = new System.Drawing.Point(0, 66);
-            this.lblClienteDescripcion.Name = "lblClienteDescripcion";
-            this.lblClienteDescripcion.Size = new System.Drawing.Size(360, 70);
-            this.lblClienteDescripcion.TabIndex = 1;
-            this.lblClienteDescripcion.Text = "Consulta precios, descripciones y existencias sin necesidad de iniciar sesión.";
-            // 
-            // btnVerCatalogo
-            // 
-            this.btnVerCatalogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(130)))), ((int)(((byte)(246)))));
-            this.btnVerCatalogo.FlatAppearance.BorderSize = 0;
-            this.btnVerCatalogo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVerCatalogo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnVerCatalogo.ForeColor = System.Drawing.Color.White;
-            this.btnVerCatalogo.Location = new System.Drawing.Point(0, 205);
-            this.btnVerCatalogo.Name = "btnVerCatalogo";
-            this.btnVerCatalogo.Size = new System.Drawing.Size(380, 44);
-            this.btnVerCatalogo.TabIndex = 2;
-            this.btnVerCatalogo.Text = "Ver catálogo de productos";
-            this.btnVerCatalogo.UseVisualStyleBackColor = false;
-            this.btnVerCatalogo.Click += new System.EventHandler(this.btnVerCatalogo_Click);
-            // 
             // lblPie
             // 
             this.lblPie.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             this.lblPie.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
-            this.lblPie.Location = new System.Drawing.Point(40, 522);
+            this.lblPie.Location = new System.Drawing.Point(40, 432);
             this.lblPie.Name = "lblPie";
             this.lblPie.Size = new System.Drawing.Size(380, 18);
             this.lblPie.TabIndex = 6;
@@ -475,12 +424,12 @@
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.FrmLogin_FormClosed);
             this.Load += new System.EventHandler(this.FrmLogin_Load);
             this.pnlAcceso.ResumeLayout(false);
+            this.pnlBarra.ResumeLayout(false);
+            this.pnlBarra.PerformLayout();
             this.pnlTarjeta.ResumeLayout(false);
             this.pnlTarjeta.PerformLayout();
-            this.pnlRoles.ResumeLayout(false);
             this.pnlCredenciales.ResumeLayout(false);
             this.pnlCredenciales.PerformLayout();
-            this.pnlCliente.ResumeLayout(false);
             this.pnlMarca.ResumeLayout(false);
             this.pnlMarca.PerformLayout();
             this.pnlMonograma.ResumeLayout(false);
@@ -491,12 +440,11 @@
         #endregion
 
         private System.Windows.Forms.Panel pnlAcceso;
+        private System.Windows.Forms.Panel pnlBarra;
+        private System.Windows.Forms.Label lblBarraTitulo;
         private System.Windows.Forms.Panel pnlTarjeta;
         private System.Windows.Forms.Label lblBienvenida;
         private System.Windows.Forms.Label lblAccesoDescripcion;
-        private System.Windows.Forms.Panel pnlRoles;
-        private System.Windows.Forms.Button btnRolAdministrador;
-        private System.Windows.Forms.Button btnRolCliente;
         private System.Windows.Forms.Panel pnlCredenciales;
         private System.Windows.Forms.Label lblCorreo;
         private System.Windows.Forms.TextBox txtCorreo;
@@ -505,9 +453,6 @@
         private System.Windows.Forms.Button btnVerClave;
         private System.Windows.Forms.Label lblError;
         private System.Windows.Forms.Button btnIngresar;
-        private System.Windows.Forms.Panel pnlCliente;
-        private System.Windows.Forms.Label lblClienteTitulo;
-        private System.Windows.Forms.Label lblClienteDescripcion;
         private System.Windows.Forms.Button btnVerCatalogo;
         private System.Windows.Forms.Label lblPie;
         private System.Windows.Forms.Panel pnlMarca;
